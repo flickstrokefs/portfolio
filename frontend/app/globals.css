@@ -4564,8 +4564,8 @@ button, input, textarea { font: inherit; }
 @media (max-width: 760px) and (pointer: coarse) {
   .note-drag-cue { display: none; }
 }
-.reader-layer { position: relative; z-index: 21; display: flex; justify-content: flex-end; align-items: center; gap: .5rem; width: min(100%, 90rem); min-height: 2.25rem; margin: 0 auto; padding: 3.5rem clamp(.75rem, 3vw, 2rem) .35rem; }
-.scenario-msg { max-width: min(100%, 30rem); padding: .45rem .65rem; overflow-wrap: anywhere; background: #0b1726f2; color: #cfe6ff; border: 1px solid #7fb2e5; font-family: var(--font-mono); font-size: .72rem; text-align: left; }
+.reader-layer { position: relative; z-index: 21; display: flex; justify-content: flex-end; align-items: center; gap: .5rem; width: min(100%, 90rem); min-height: 2.25rem; margin: 0 auto; padding: 3.5rem clamp(.75rem, 3vw, 2rem) .35rem; pointer-events: none; }
+.scenario-msg { max-width: min(100%, 30rem); padding: .45rem .65rem; overflow-wrap: anywhere; background: #0b1726f2; color: #cfe6ff; border: 1px solid #7fb2e5; font-family: var(--font-mono); font-size: .72rem; text-align: left; pointer-events: auto; }
 .tbc { flex: 0 0 auto; background: #e6c272; color: #171b20; padding: .2rem .45rem; font-family: var(--font-mono); font-size: .62rem; transform: rotate(-2deg); }
 .play-page { min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 1rem; padding: 1.5rem; background: var(--paper); color: var(--ink); }
 .play-coming-soon { position: relative; width: min(92vw, 36rem); padding: clamp(1.5rem, 7vw, 3rem); border: 1px solid #a99b7a; background: linear-gradient(145deg, #faf7ee, #eee8d8); box-shadow: 8px 10px 0 rgba(23, 27, 32, .12); text-align: center; }
