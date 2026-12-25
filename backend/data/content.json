@@ -22,7 +22,7 @@
     "registration_code": "2024-28-LPU",
     "registration_status": "ACTIVE",
     "record_status": "VERIFIED",
-    "cgpa": 9.26,
+    "cgpa": "9.21",
     "cgpa_scale": 10,
     "disciplines": [
       {
@@ -45,7 +45,7 @@
   },
   "projects": [
     {
-      "id": "sentinel",
+      "id": "sentinel-",
       "code": "EXP-01",
       "title": "SENTINEL / NEXAURA",
       "objective": "Real-time telemetry dashboard that streams multi-sensor metrics and detects out-of-range anomalies.",
@@ -213,7 +213,7 @@
           "level": "Beginner"
         },
         {
-          "name": "Prompt Design",
+          "name": "Promp edhkwedvek t Design",
           "level": "Beginner"
         }
       ]
