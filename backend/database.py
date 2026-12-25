@@ -56,11 +56,13 @@ def init_db():
                         created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
                         ip_address VARCHAR(100),
                         user_agent TEXT,
-                        email_notified BOOLEAN DEFAULT FALSE
+                        email_notified BOOLEAN DEFAULT FALSE,
+                        is_read BOOLEAN DEFAULT FALSE
                     );
                     CREATE INDEX IF NOT EXISTS idx_contact_submissions_created_at 
                     ON contact_submissions(created_at DESC);
                 """)
+                cur.execute("ALTER TABLE contact_submissions ADD COLUMN IF NOT EXISTS is_read BOOLEAN DEFAULT FALSE;")
         print("[Neon DB] [OK] Schema verified: 'contact_submissions' table is READY.")
         return True
     except Exception as e:
@@ -123,5 +125,35 @@ def mark_email_notified(submission_id: int) -> bool:
     except Exception as e:
         print(f"[Neon DB] [ERROR] Update email_notified failed for #{submission_id}: {e}")
         return False
+    finally:
+        conn.close()
+
+def list_contact_submissions():
+    conn = get_connection()
+    if not conn: return []
+    try:
+        with conn, conn.cursor() as cur:
+            cur.execute('SELECT id, name, email, message, created_at, is_read FROM contact_submissions ORDER BY created_at DESC')
+            return [dict(zip(('id', 'name', 'email', 'message', 'created_at', 'is_read'), row)) for row in cur.fetchall()]
+    finally:
+        conn.close()
+
+def mark_contact_read(submission_id: int) -> bool:
+    conn = get_connection()
+    if not conn: return False
+    try:
+        with conn, conn.cursor() as cur:
+            cur.execute('UPDATE contact_submissions SET is_read = TRUE WHERE id = %s', (submission_id,))
+            return cur.rowcount > 0
+    finally:
+        conn.close()
+
+def delete_contact_submission(submission_id: int) -> bool:
+    conn = get_connection()
+    if not conn: return False
+    try:
+        with conn, conn.cursor() as cur:
+            cur.execute('DELETE FROM contact_submissions WHERE id = %s', (submission_id,))
+            return cur.rowcount > 0
     finally:
         conn.close()

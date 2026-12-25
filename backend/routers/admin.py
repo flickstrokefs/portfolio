@@ -1,10 +1,15 @@
 import os
+import json
+import base64
+from pathlib import Path
 from urllib.parse import urlencode
 import httpx
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from admin_auth import SESSION_COOKIE, create_session, require_admin
+from database import list_contact_submissions, mark_contact_read, delete_contact_submission
 
 router = APIRouter(prefix='/api/v1/admin', tags=['Admin'])
+CONTENT_FILE = Path(__file__).parent.parent / 'data' / 'content.json'
 
 @router.get('/auth/github')
 def github_login(response: Response):
@@ -46,3 +51,54 @@ async def github_callback(code: str, response: Response):
 @router.get('/session')
 def admin_session(user_id: str = Depends(require_admin)):
     return {'authenticated': True, 'github_user_id': user_id}
+
+@router.get('/content')
+def get_content(_: str = Depends(require_admin)):
+    return json.loads(CONTENT_FILE.read_text(encoding='utf-8'))
+
+@router.put('/content')
+def save_draft(payload: dict, _: str = Depends(require_admin)):
+    required = {'profile', 'academic', 'projects', 'skills', 'achievements', 'credentials', 'roadmap'}
+    missing = required.difference(payload)
+    if missing or not isinstance(payload.get('projects'), list) or not isinstance(payload.get('skills'), list):
+        raise HTTPException(status_code=422, detail=f'Invalid content shape; missing {sorted(missing)}')
+    draft = CONTENT_FILE.with_suffix('.draft.json')
+    draft.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+    return {'ok': True, 'draft': True}
+
+@router.post('/publish')
+async def publish_content(_: str = Depends(require_admin)):
+    token = os.getenv('GITHUB_REPO_TOKEN')
+    repository = os.getenv('GITHUB_REPOSITORY')
+    branch = os.getenv('GITHUB_CONTENT_BRANCH', 'master')
+    draft = CONTENT_FILE.with_suffix('.draft.json')
+    if not token or not repository or not draft.exists():
+        raise HTTPException(status_code=409, detail='Publishing is not configured or no draft exists')
+    async with httpx.AsyncClient(timeout=20) as client:
+        headers = {'Authorization': f'Bearer {token}', 'Accept': 'application/vnd.github+json'}
+        url = f'https://api.github.com/repos/{repository}/contents/backend/data/content.json'
+        current = await client.get(url, headers=headers, params={'ref': branch})
+        current.raise_for_status()
+        result = await client.put(url, headers=headers, json={
+            'message': 'chore(content): publish portfolio draft',
+            'content': base64.b64encode(draft.read_bytes()).decode(),
+            'sha': current.json()['sha'], 'branch': branch,
+        })
+        result.raise_for_status()
+    CONTENT_FILE.write_bytes(draft.read_bytes())
+    draft.unlink()
+    return {'ok': True, 'commit': result.json().get('commit', {}).get('sha')}
+
+@router.get('/messages')
+def messages(_: str = Depends(require_admin)):
+    return list_contact_submissions()
+
+@router.patch('/messages/{message_id}/read')
+def read_message(message_id: int, _: str = Depends(require_admin)):
+    if not mark_contact_read(message_id): raise HTTPException(status_code=404, detail='Message not found')
+    return {'ok': True}
+
+@router.delete('/messages/{message_id}')
+def remove_message(message_id: int, _: str = Depends(require_admin)):
+    if not delete_contact_submission(message_id): raise HTTPException(status_code=404, detail='Message not found')
+    return {'ok': True}
