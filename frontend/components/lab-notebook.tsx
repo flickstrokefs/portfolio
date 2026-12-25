@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import dynamic from 'next/dynamic'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowDown, ArrowUp, ArrowUpRight, Code2, GitBranch, Paperclip, Send, Terminal, MapPin, Radio } from 'lucide-react'
 import {
@@ -9,14 +10,12 @@ import {
   academic as staticAcademic,
   projects as staticProjects,
   skills as staticSkills,
-  achievements as staticAchievements,
   responsibilities as staticResponsibilities,
   roadmap as staticRoadmap,
   type Profile,
   type Academic,
   type Project,
   type SkillCompartment,
-  type Achievement,
   type RoadmapItem
 } from '@/data/content'
 import {
@@ -24,20 +23,23 @@ import {
   fetchAcademic,
   fetchProjects,
   fetchSkills,
-  fetchAchievements,
   fetchCredentials,
   fetchRoadmap
 } from '@/lib/api'
-import SplitFlapText from './split-flap-text'
-import Lanyard from './lanyard'
-import WorkshopBackdrop from './workshop-backdrop'
-import AcademicPanel from './academic-panel'
-import ToolboxSchematic from './toolbox-schematic'
-import ExperimentArchive from './experiment-archive'
-import TargetCursor from './target-cursor'
-import BulletinBoard from './bulletin-board'
-import FieldExpeditions from './field-expeditions'
-import FutureTrajectory from './future-trajectory'
+
+const SplitFlapText = dynamic(() => import('./split-flap-text'))
+const Lanyard = dynamic(() => import('./lanyard'), {
+  ssr: false,
+  loading: () => <div className="lanyard-wrapper lanyard-loading" aria-hidden="true" />
+})
+const WorkshopBackdrop = dynamic(() => import('./workshop-backdrop'))
+const AcademicPanel = dynamic(() => import('./academic-panel'))
+const ToolboxSchematic = dynamic(() => import('./toolbox-schematic'))
+const ExperimentArchive = dynamic(() => import('./experiment-archive'))
+const TargetCursor = dynamic(() => import('./target-cursor'))
+const BulletinBoard = dynamic(() => import('./bulletin-board'))
+const FieldExpeditions = dynamic(() => import('./field-expeditions'))
+const FutureTrajectory = dynamic(() => import('./future-trajectory'))
 
 const reveal = { hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0, transition: { duration: .45 } } }
 export type NotebookPage = 'home' | 'about' | 'projects' | 'field-notes' | 'contact'
@@ -75,10 +77,8 @@ export function LabNotebook({ page = 'home' }: { page?: NotebookPage }) {
   const [academicData, setAcademicData] = useState<Academic>(staticAcademic)
   const [skillsList, setSkillsList] = useState<SkillCompartment[]>(staticSkills)
   const [projectsList, setProjectsList] = useState<Project[]>(staticProjects)
-  const [achievementsList, setAchievementsList] = useState<Achievement[]>(staticAchievements)
   const [credentialsList, setCredentialsList] = useState<string[]>(staticResponsibilities)
   const [roadmapList, setRoadmapList] = useState<RoadmapItem[]>(staticRoadmap)
-  const [backendConnected, setBackendConnected] = useState(false)
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -86,64 +86,28 @@ export function LabNotebook({ page = 'home' }: { page?: NotebookPage }) {
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
     }
 
-    // Resilient centralized fetching via Promise.allSettled
     let isMounted = true
-    async function loadBackendData() {
-      try {
-        const results = await Promise.allSettled([
-          fetchProfile(),
-          fetchAcademic(),
-          fetchProjects(),
-          fetchSkills(),
-          fetchAchievements(),
-          fetchCredentials(),
-          fetchRoadmap()
-        ])
-
-        if (!isMounted) return
-
-        let anySuccess = false
-
-        if (results[0].status === 'fulfilled') {
-          setProfileData(results[0].value)
-          anySuccess = true
-        }
-        if (results[1].status === 'fulfilled') {
-          setAcademicData(results[1].value)
-          anySuccess = true
-        }
-        if (results[2].status === 'fulfilled') {
-          setProjectsList(results[2].value)
-          anySuccess = true
-        }
-        if (results[3].status === 'fulfilled') {
-          setSkillsList(results[3].value)
-          anySuccess = true
-        }
-        if (results[4].status === 'fulfilled') {
-          setAchievementsList(results[4].value)
-          anySuccess = true
-        }
-        if (results[5].status === 'fulfilled') {
-          setCredentialsList(results[5].value)
-          anySuccess = true
-        }
-        if (results[6].status === 'fulfilled') {
-          setRoadmapList(results[6].value)
-          anySuccess = true
-        }
-
-        if (anySuccess) {
-          setBackendConnected(true)
-        }
-      } catch {
-        // Fallback to static content if global network failure
-      }
+    const requests: Promise<unknown>[] = []
+    const load = <T,>(request: Promise<T>, update: (value: T) => void) => {
+      requests.push(request.then(value => { if (isMounted) update(value) }))
     }
 
-    loadBackendData()
+    if (page === 'home' || page === 'projects' || page === 'contact') {
+      load(fetchProfile(), setProfileData)
+    }
+    if (page === 'about' || page === 'field-notes') {
+      load(fetchAcademic(), setAcademicData)
+    }
+    if (page === 'about') load(fetchSkills(), setSkillsList)
+    if (page === 'projects') load(fetchProjects(), setProjectsList)
+    if (page === 'field-notes') {
+      load(fetchCredentials(), setCredentialsList)
+      load(fetchRoadmap(), setRoadmapList)
+    }
+
+    Promise.allSettled(requests)
     return () => { isMounted = false }
-  }, [])
+  }, [page])
 
   async function submitContact(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()

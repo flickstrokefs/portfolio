@@ -359,7 +359,7 @@ export default function ExperimentArchive({ projects }: { projects: Project[] })
                     transition={{ duration: 0.18 }}
                     tabIndex={0}
                     role="button"
-                    aria-label={`Open case file ${project.code}: ${project.title}`}
+                    aria-label={`VIEW ${project.code}: ${project.title}`}
                     onKeyDown={e => {
                       if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault()
