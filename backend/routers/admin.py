@@ -5,6 +5,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 import httpx
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
+from fastapi.responses import RedirectResponse
 from admin_auth import SESSION_COOKIE, create_session, require_admin
 from database import list_contact_submissions, mark_contact_read, delete_contact_submission
 
@@ -26,7 +27,7 @@ def github_login(response: Response):
     return response
 
 @router.get('/auth/github/callback')
-async def github_callback(code: str, response: Response):
+async def github_callback(code: str):
     client_id = os.getenv('GITHUB_CLIENT_ID')
     client_secret = os.getenv('GITHUB_CLIENT_SECRET')
     allowed = os.getenv('GITHUB_ALLOWED_USER_ID')
@@ -44,13 +45,32 @@ async def github_callback(code: str, response: Response):
         user_response.raise_for_status()
     user_id = str(user_response.json().get('id', ''))
     if user_id != allowed:
-        raise HTTPException(status_code=403, detail='This GitHub account is not allowed')
-    response.set_cookie(SESSION_COOKIE, create_session(user_id), httponly=True, secure=os.getenv('COOKIE_SECURE', 'false').lower() == 'true', samesite='lax', max_age=60 * 60 * 24 * 7)
-    return {'ok': True}
+        raise HTTPException(status_code=403, detail=f'This GitHub account is not allowed. Its numeric user ID is {user_id}.')
+    secure_cookie = os.getenv('COOKIE_SECURE', 'false').lower() == 'true'
+    redirect = RedirectResponse(os.getenv('FRONTEND_ADMIN_URL', 'http://localhost:3000/admin'), status_code=303)
+    redirect.set_cookie(SESSION_COOKIE, create_session(user_id), httponly=True, secure=secure_cookie, samesite='none' if secure_cookie else 'lax', max_age=60 * 60 * 24 * 7)
+    return redirect
 
 @router.get('/session')
 def admin_session(user_id: str = Depends(require_admin)):
     return {'authenticated': True, 'github_user_id': user_id}
+
+@router.get('/github/repos')
+async def github_repositories(_: str = Depends(require_admin)):
+    token = os.getenv('GITHUB_REPO_TOKEN')
+    if not token:
+        raise HTTPException(status_code=503, detail='GITHUB_REPO_TOKEN is not configured')
+    async with httpx.AsyncClient(timeout=15) as client:
+        response = await client.get('https://api.github.com/user/repos', headers={
+            'Authorization': f'Bearer {token}',
+            'Accept': 'application/vnd.github+json',
+        }, params={'visibility': 'all', 'affiliation': 'owner,collaborator,organization_member', 'per_page': 100, 'sort': 'updated'})
+        response.raise_for_status()
+    return [{
+        'id': str(repo['id']), 'name': repo['name'], 'full_name': repo['full_name'],
+        'description': repo.get('description'), 'html_url': repo['html_url'],
+        'private': repo.get('private', False), 'default_branch': repo.get('default_branch', 'main'),
+    } for repo in response.json()]
 
 @router.get('/content')
 def get_content(_: str = Depends(require_admin)):

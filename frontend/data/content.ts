@@ -97,6 +97,8 @@ export interface Project {
   github?: string | null
   liveUrl?: string | null
   status?: string
+  repoId?: string
+  visible?: boolean
 }
 
 export interface Achievement {

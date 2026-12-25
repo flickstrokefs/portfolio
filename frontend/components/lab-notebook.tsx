@@ -206,7 +206,7 @@ export function LabNotebook({ page = 'home' }: { page?: NotebookPage }) {
             <p>Working prototypes across embedded systems, web interfaces, and applied machine learning.</p>
             <span className="mono">CLICK OR TAP A FOLDER TO VIEW DETAILS ↘</span>
           </div>
-          <ExperimentArchive projects={projectsList} />
+          <ExperimentArchive projects={projectsList.filter(project => project.visible !== false)} />
         </div>
         {isInsideProjects && (
           <TargetCursor
