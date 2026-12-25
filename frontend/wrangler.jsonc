@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "slab-portfolio",
+  "name": "portfolio",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-25",
   "compatibility_flags": ["nodejs_compat"],
@@ -11,7 +11,7 @@
   "services": [
     {
       "binding": "WORKER_SELF_REFERENCE",
-      "service": "slab-portfolio"
+      "service": "portfolio"
     }
   ],
   "previews": {},
