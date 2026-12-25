@@ -221,50 +221,15 @@ export default function ToolboxSchematic({ skills = staticSkills }: ToolboxSchem
         <div className="lamp-beam-spot" />
       </div>
 
-      {/* Collision-Free Outer Margin Sticky Notes */}
-      <motion.div
-        className="desk-margin-note note-left-corner"
-        drag={!shouldReduceMotion}
-        dragSnapToOrigin
-        whileHover={{ scale: 1.05, rotate: -2 }}
-      >
-        <div className="tape-strip" />
-        <p className="hand note-quote">“Better Tools.<br />Bigger Ideas.”</p>
-        <span className="mono note-caption">— lab margin</span>
-      </motion.div>
-
-      <motion.div
-        className="desk-margin-note note-right-corner"
-        drag={!shouldReduceMotion}
-        dragSnapToOrigin
-        whileHover={{ scale: 1.05, rotate: 2 }}
-      >
-        <div className="tape-strip" />
-        <p className="hand note-quote">“Same tools.<br />Bigger dreams.”</p>
-        <span className="mono note-caption">— bench note</span>
-      </motion.div>
-
       {/* Drafting Dot Grid Overlay */}
       <div className="drafting-dot-grid" aria-hidden="true" />
 
-      {/* Top Header Tagline Row */}
-      <div className="schematic-top-tagline-row">
-        <div className="tagline-container">
-          <p className="hand subhead-quote">
-            “A system is only as good as the tools that <span className="red-underline-target">power it.</span>”
-          </p>
-          <svg className="hand-underline-path" viewBox="0 0 130 9" aria-hidden="true">
-            <path d="M 2,5 Q 40,8 85,4 T 128,5" fill="none" stroke="var(--red)" strokeWidth="2" strokeLinecap="round" />
-          </svg>
-        </div>
-      </div>
-
-      {/* 1. THREE PHYSICAL INSTRUMENT PANELS */}
+      {/* THREE SKILL DOMAIN PANELS */}
       <div className="schematic-domain-panels">
-        {domainPanels.map((domain, dIndex) => (
+        {domainPanels.map((domain) => (
           <div key={domain.id} className="domain-panel-container">
             <div className="domain-schematic-card">
-              {/* Corner Screw Rivets */}
+              {/* Corner Rivets */}
               <span className="panel-rivet top-left" />
               <span className="panel-rivet top-right" />
               <span className="panel-rivet bottom-left" />
@@ -281,41 +246,20 @@ export default function ToolboxSchematic({ skills = staticSkills }: ToolboxSchem
                 <span className="domain-subtitle mono">{domain.subtitle}</span>
               </div>
 
-              {/* Rust-Red Handwritten Margin Annotation */}
-              <div className="rust-red-annotation hand">
-                <span>{domain.annotation}</span>
-                <svg className="rust-arrow-svg" viewBox="0 0 40 25" aria-hidden="true">
-                  <path d="M 4,20 Q 20,16 32,5" fill="none" stroke="var(--red)" strokeWidth="1.6" strokeLinecap="round" />
-                  <path d="M 24,8 L 32,5 L 30,14" fill="none" stroke="var(--red)" strokeWidth="1.6" strokeLinecap="round" />
-                </svg>
-              </div>
-
-              {/* MAIN HORIZONTAL CIRCUIT BUS */}
-              <div className="panel-circuit-bus-line" aria-hidden="true">
-                <span className="bus-track-wire" />
-                <span className="bus-terminal-point left" />
-                <span className="bus-terminal-point right" />
-              </div>
-
-              {/* 2×2 CIRCUIT COMPONENT SKILLS */}
+              {/* 2×2 SKILLS GRID */}
               <div className="panel-skills-grid-2x2">
                 {domain.skills.map((skill, index) => {
                   const isActive = activeSkill === skill.id
-                  const isBottomRow = skill.isLongWire
                   const isIntermediate = skill.level.toLowerCase().includes('intermediate')
                   return (
                     <motion.div
                       key={skill.id}
-                      className={`floating-skill-node node-idx-${index} ${isBottomRow ? 'row-bottom' : 'row-top'} ${isActive ? 'active-skill' : ''}`}
+                      className={`floating-skill-node node-idx-${index} ${isActive ? 'active-skill' : ''}`}
                       onMouseEnter={() => setActiveSkill(skill.id)}
                       onMouseLeave={() => setActiveSkill(null)}
                       whileHover={shouldReduceMotion ? {} : { y: -3, scale: 1.02 }}
                     >
-                      {/* Vertical Wire Pin Connector from Bus */}
-                      <div className={`wire-pin-connector ${isBottomRow ? 'pin-long' : 'pin-short'} ${isActive ? 'wire-lit' : ''}`} />
-                      <span className={`solder-node-dot ${isBottomRow ? 'dot-sub' : 'dot-main'} ${isActive ? 'dot-lit' : ''}`} />
-
-                      {/* Character-Rich Component Glyph */}
+                      {/* Component Glyph */}
                       <div className="bare-component-icon">
                         <SchematicComponentGlyph type={skill.symbolType} />
                       </div>
@@ -332,65 +276,8 @@ export default function ToolboxSchematic({ skills = staticSkills }: ToolboxSchem
                 })}
               </div>
             </div>
-
-            {/* Inter-Panel Junction Connectors */}
-            {dIndex < domainPanels.length - 1 && (
-              <div className="interpanel-junction-prong mono" aria-hidden="true">
-                <span className="prong-wire" />
-                <div className="terminal-plug" />
-                <span className="prong-wire" />
-              </div>
-            )}
           </div>
         ))}
-      </div>
-
-      {/* 2. PHYSICAL WIRING HARNESS DIRECTLY TERMINATING INTO SYSTEM BUS */}
-      <div className="physical-wiring-harness-area" aria-label="Physical Circuit Wiring Harness">
-        <svg className="master-wiring-harness-svg" viewBox="0 0 1000 95" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M 166,0 L 166,45 L 410,45 L 410,95" fill="none" stroke="#2b3b4c" strokeWidth="2.2" strokeLinejoin="miter" />
-          <circle cx="166" cy="0" r="3.5" fill="#2b3b4c" />
-          <circle cx="166" cy="45" r="3" fill="#2b3b4c" />
-          <circle cx="410" cy="45" r="3" fill="#2b3b4c" />
-
-          <path d="M 500,0 L 500,95" fill="none" stroke="var(--red)" strokeWidth="2.5" strokeLinecap="square" />
-          <circle cx="500" cy="0" r="4" fill="var(--red)" />
-          <circle cx="500" cy="45" r="3.5" fill="var(--red)" />
-
-          <path d="M 833,0 L 833,45 L 590,45 L 590,95" fill="none" stroke="#2b3b4c" strokeWidth="2.2" strokeLinejoin="miter" />
-          <circle cx="833" cy="0" r="3.5" fill="#2b3b4c" />
-          <circle cx="833" cy="45" r="3" fill="#2b3b4c" />
-          <circle cx="590" cy="45" r="3" fill="#2b3b4c" />
-        </svg>
-
-        {/* 3. PHYSICAL INDUSTRIAL SYSTEM BUS MODULE / JUNCTION BOX */}
-        <div className="industrial-system-bus-enclosure" aria-label="Central System Bus Industrial Module">
-          <div className="bus-top-terminal-strip mono" aria-hidden="true">
-            <div className="terminal-socket"><span className="pin-screw" /><span>HARDWARE</span></div>
-            <div className="terminal-socket active-port"><span className="pin-screw" /><span>WEB</span></div>
-            <div className="terminal-socket"><span className="pin-screw" /><span>AI / ML</span></div>
-          </div>
-
-          <div className="bus-chassis-faceplate">
-            <span className="chassis-bolt top-left" />
-            <span className="chassis-bolt top-right" />
-            <span className="chassis-bolt bottom-left" />
-            <span className="chassis-bolt bottom-right" />
-
-            <div className="chassis-header-row">
-              <div className="chassis-title-group">
-                <Zap className="chassis-bolt-icon" />
-                <h4 className="chassis-engraved-title mono">⚡ SYSTEM BUS</h4>
-              </div>
-              <div className="chassis-status-indicator mono">
-                <span className="status-led-beacon" />
-                <span className="status-label">ACTIVE</span>
-              </div>
-            </div>
-
-            <p className="hand chassis-quote">“Building across hardware, interfaces, and machine learning.”</p>
-          </div>
-        </div>
       </div>
     </div>
   )

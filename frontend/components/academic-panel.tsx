@@ -1,7 +1,7 @@
 'use client'
 
 import { motion, useReducedMotion } from 'framer-motion'
-import { type Academic } from '@/data/content'
+import { type Academic, staticAcademic } from '@/data/content'
 
 const ACCENTS = ['red', 'amber', 'olive', 'slate']
 
@@ -14,31 +14,25 @@ export default function AcademicPanel({ academic }: AcademicPanelProps) {
 
   const programme = academic?.programme || 'B.Tech Artificial Intelligence & Machine Learning'
   const institution = academic?.institution || 'Lovely Professional University'
-  const registrationCode = academic?.registrationCode || academic?.registration_code || '2024-28-LPU'
-  const spanStart = academic?.academicSpanStart ?? academic?.academic_span_start ?? 2024
-  const spanEnd = academic?.academicSpanEnd ?? academic?.academic_span_end ?? 2028
+  const spanStart = academic?.academicSpanStart ?? academic?.academic_span_start ?? staticAcademic.academicSpanStart
+  const spanEnd = academic?.academicSpanEnd ?? academic?.academic_span_end ?? staticAcademic.academicSpanEnd
   const academicSpan = `${spanStart} — ${spanEnd}`
 
-  const currentSemester = academic?.currentSemester ?? academic?.current_semester ?? 3
-  const totalSemesters = academic?.totalSemesters ?? academic?.total_semesters ?? 8
-  const currentYearNum = currentSemester ? Math.ceil(currentSemester / 2) : 1
+  const currentSemester = academic?.currentSemester ?? academic?.current_semester ?? staticAcademic.currentSemester
+  const totalSemesters = academic?.totalSemesters ?? academic?.total_semesters ?? staticAcademic.totalSemesters
   const totalYearsNum = totalSemesters ? Math.ceil(totalSemesters / 2) : 4
-  const currentYear = `YEAR ${String(currentYearNum).padStart(2, '0')} / ${String(totalYearsNum).padStart(2, '0')}`
+  const currentYear = Math.ceil(currentSemester / 2)
 
-  const registrationStatus = academic?.registrationStatus || academic?.registration_status || 'ACTIVE'
-  const recordStatus = academic?.recordStatus || academic?.record_status || 'VERIFIED'
-  const cgpa = academic?.cgpa !== undefined ? Number(academic.cgpa).toFixed(2) : '9.27'
-  const cgpaScale = (academic?.cgpaScale ?? academic?.cgpa_scale) !== undefined
-    ? Number(academic?.cgpaScale ?? academic?.cgpa_scale).toFixed(1)
-    : '10.0'
+  const cgpa = academic?.cgpa ?? staticAcademic.cgpa
+  const cgpaScale = academic?.cgpaScale ?? academic?.cgpa_scale ?? staticAcademic.cgpaScale
 
   const disciplinesList = academic?.disciplines || []
 
   return (
-    <div className="academic-dossier-wrapper" aria-label="Academic Dossier and Active Disciplines">
+    <div className="academic-dossier-wrapper" aria-label="Academic Details and Active Disciplines">
       {/* Main Two-Zone Dossier Layout */}
       <div className="dossier-layout">
-        {/* Zone 1: The Open Dossier Spread (Left ~65%) */}
+        {/* Zone 1: The Open Academic Record Spread (Left ~65%) */}
         <motion.div
           className="dossier-book"
           initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
@@ -46,70 +40,36 @@ export default function AcademicPanel({ academic }: AcademicPanelProps) {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5, ease: 'easeOut' }}
         >
-          {/* Paperclip clipped to top-left corner */}
-          <div className="dossier-paperclip" aria-hidden="true">
-            <svg viewBox="0 0 28 72" width="24" height="62" fill="none" stroke="#707a84" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M 14,8 L 14,54 C 14,62 6,62 6,54 L 6,18 C 6,10 22,10 22,18 L 22,56 C 22,68 2,68 2,56 L 2,24" />
-            </svg>
-          </div>
-
-          {/* Spiral/Ring Binding down the left edge */}
-          <div className="spiral-binding-edge" aria-hidden="true">
-            {[...Array(11)].map((_, i) => (
-              <div key={i} className="spiral-ring-item">
-                <span className="spiral-hole" />
-                <span className="spiral-wire" />
-              </div>
-            ))}
-          </div>
-
           {/* Center Spine Crease Shadow */}
           <div className="center-spine-crease" aria-hidden="true" />
 
           {/* Left Page of Spread */}
           <div className="dossier-page left-page">
-            {/* Faint Coffee-Ring Stain */}
-            <div className="coffee-ring-stain" aria-hidden="true">
-              <svg viewBox="0 0 120 120" width="120" height="120">
-                <circle cx="60" cy="60" r="48" fill="none" stroke="rgba(120, 85, 50, 0.09)" strokeWidth="6" strokeDasharray="28 6 42 10" />
-                <circle cx="58" cy="61" r="46" fill="rgba(120, 85, 50, 0.025)" />
-                <circle cx="62" cy="59" r="41" fill="none" stroke="rgba(120, 85, 50, 0.05)" strokeWidth="2.5" strokeDasharray="18 8 30 12" />
-              </svg>
-            </div>
-
             <div className="page-inner-content">
               <div className="page-kicker mono">
-                <span className="kicker-num">-- 02</span>
-                <span className="kicker-title">ACADEMIC DOSSIER</span>
+                <span className="kicker-title">PROGRAMME &amp; INSTITUTION</span>
               </div>
               <div className="dashed-separator" />
 
-              <h3 className="dossier-headline serif">
-                ACADEMIC<br />PROFILE
-              </h3>
-
-              <div className="programme-section">
-                <span className="field-label-coral mono">PROGRAMME</span>
-                <p className="programme-name serif">
+              <div className="programme-section" style={{ marginTop: '1rem' }}>
+                <span className="field-label-coral mono">DEGREE</span>
+                <h3 className="dossier-headline serif" style={{ fontSize: '1.75rem', lineHeight: 1.25, marginTop: '0.25rem' }}>
                   {programme}
+                </h3>
+              </div>
+
+              <div className="programme-section" style={{ marginTop: '1.5rem' }}>
+                <span className="field-label-coral mono">INSTITUTION</span>
+                <p className="programme-name serif" style={{ fontSize: '1.25rem', marginTop: '0.25rem' }}>
+                  {institution}
                 </p>
               </div>
 
-              <div className="hand-aside-section">
-                <p className="hand aside-quote">
-                  “Knowledge is experimental. Growth is iterative.”
+              <div className="programme-section" style={{ marginTop: '1.5rem' }}>
+                <span className="field-label-coral mono">ACADEMIC TIMELINE</span>
+                <p className="mono" style={{ fontSize: '1.05rem', marginTop: '0.25rem', color: 'var(--foreground)' }}>
+                  {academicSpan} (4 Years)
                 </p>
-                <svg className="hand-swash-svg" viewBox="0 0 180 14" aria-hidden="true">
-                  <path d="M 4,7 Q 55,13 95,6 T 176,7" fill="none" stroke="#cf4a45" strokeWidth="1.8" strokeLinecap="round" />
-                </svg>
-              </div>
-
-              <div className="dossier-footer-row mono">
-                <span className="footer-archive">S/LAB ARCHIVE</span>
-                <span className="footer-dot">·</span>
-                <span className="footer-system">ACADEMIC RECORD SYSTEM</span>
-                <span className="footer-spacer-rule" />
-                <span className="footer-page-num">PAGE 02</span>
               </div>
             </div>
           </div>
@@ -117,49 +77,13 @@ export default function AcademicPanel({ academic }: AcademicPanelProps) {
           {/* Right Page of Spread */}
           <div className="dossier-page right-page">
             <div className="page-inner-content">
-              {/* Top Row: Institution + Certified Stamp */}
-              <div className="institution-header-row">
-                <div className="institution-details">
-                  <span className="field-label-coral mono">INSTITUTION</span>
-                  <h4 className="institution-name serif">{institution}</h4>
-                </div>
-
-                <div className="certified-stamp-badge" aria-label="Certified Entry Stamp">
-                  <span className="mono stamp-code">{registrationCode}</span>
-                  <strong className="mono stamp-title">{recordStatus} ENTRY</strong>
-                </div>
-              </div>
-
-              <div className="page-separator-rule" />
-
-              {/* Data Meta List */}
-              <div className="academic-data-grid mono">
-                <div className="data-grid-cell">
-                  <span className="cell-title">ACADEMIC SPAN</span>
-                  <strong className="cell-value">{academicSpan}</strong>
-                </div>
-                <div className="data-grid-cell">
-                  <span className="cell-title">CURRENT YEAR</span>
-                  <strong className="cell-value">{currentYear}</strong>
-                </div>
-                <div className="data-grid-cell">
-                  <span className="cell-title">REGISTRATION</span>
-                  <strong className="cell-value highlight-coral">{registrationStatus}</strong>
-                </div>
-                <div className="data-grid-cell">
-                  <span className="cell-title">STATUS</span>
-                  <strong className="cell-value highlight-green">{recordStatus}</strong>
-                </div>
-              </div>
-
-              <div className="page-separator-rule" />
-
-              {/* Current Position + Semester Timeline */}
-              <div className="position-timeline-block">
-                <span className="field-label-coral mono">CURRENT POSITION</span>
-                <div className="semesters-callout">
-                  <span className="count-num serif">{String(currentSemester).padStart(2, '0')}</span>
-                  <span className="count-denom mono">/ <span className="coral-accent">{String(totalSemesters).padStart(2, '0')}</span> SEMESTERS</span>
+              {/* Progress Line */}
+              <div className="position-timeline-block" style={{ marginTop: '0.5rem' }}>
+                <span className="field-label-coral mono">CURRENT PROGRESS</span>
+                <div className="semesters-callout" style={{ marginTop: '0.35rem', marginBottom: '1rem' }}>
+                  <h4 className="serif" style={{ fontSize: '1.6rem', color: 'var(--foreground)', margin: 0 }}>
+                    Year {currentYear} · Semester {currentSemester} of {totalSemesters}
+                  </h4>
                 </div>
 
                 {/* Dynamic Semester Dots Timeline */}
@@ -186,7 +110,7 @@ export default function AcademicPanel({ academic }: AcademicPanelProps) {
                             {isCurrent && (
                               <div className="here-pointer mono">
                                 <span className="pointer-triangle">▲</span>
-                                <span className="pointer-text">YOU ARE HERE</span>
+                                <span className="pointer-text">CURRENT</span>
                               </div>
                             )}
                           </div>
@@ -197,13 +121,13 @@ export default function AcademicPanel({ academic }: AcademicPanelProps) {
                 </div>
               </div>
 
-              <div className="page-separator-rule" />
+              <div className="page-separator-rule" style={{ margin: '1.5rem 0' }} />
 
               {/* Cumulative GPA Row */}
               <div className="gpa-readout-row">
                 <div className="gpa-number-block">
-                  <span className="field-label-coral mono">CUMULATIVE GPA</span>
-                  <div className="gpa-figures">
+                  <span className="field-label-coral mono">CUMULATIVE CGPA</span>
+                  <div className="gpa-figures" style={{ marginTop: '0.35rem' }}>
                     <span className="gpa-val serif">{cgpa}</span>
                     <span className="gpa-max mono">/ <span className="coral-accent">{cgpaScale}</span></span>
                   </div>
@@ -216,8 +140,8 @@ export default function AcademicPanel({ academic }: AcademicPanelProps) {
         {/* Zone 2: Active Disciplines (Right ~35%) */}
         <div className="active-disciplines-column">
           <div className="disciplines-header-strip">
-            <span className="mono disciplines-title">ACTIVE DISCIPLINES</span>
-            <span className="mono disciplines-load-tag">{disciplinesList.length}/{disciplinesList.length}</span>
+            <span className="mono disciplines-title">CURRENT SUBJECTS</span>
+            <span className="mono disciplines-load-tag">{disciplinesList.length} COURSES</span>
           </div>
 
           <div className="disciplines-tag-stack">

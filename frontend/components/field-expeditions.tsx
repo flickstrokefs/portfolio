@@ -24,17 +24,18 @@ export default function FieldExpeditions({ academic }: FieldExpeditionsProps) {
   const [activeCard, setActiveCard] = useState<string | null>(null)
   const shouldReduceMotion = useReducedMotion()
 
-  const cgpaValue = academic?.cgpa !== undefined ? Number(academic.cgpa).toFixed(2) : String(staticAcademic.cgpa)
-  const cgpaScaleValue = (academic?.cgpaScale ?? academic?.cgpa_scale) !== undefined
-    ? Number(academic?.cgpaScale ?? academic?.cgpa_scale).toFixed(1)
-    : '10.0'
+  const currentSemester = academic?.currentSemester ?? academic?.current_semester ?? staticAcademic.currentSemester
+  const totalSemesters = academic?.totalSemesters ?? academic?.total_semesters ?? staticAcademic.totalSemesters
+  const currentYear = Math.ceil(currentSemester / 2)
+  const cgpaValue = academic?.cgpa ?? staticAcademic.cgpa
+  const cgpaScaleValue = academic?.cgpaScale ?? academic?.cgpa_scale ?? staticAcademic.cgpaScale
 
   return (
     <div className="expeditions-scrapbook-root" aria-label="Field Expeditions Scrapbook">
       {/* Editorial Section Subheader Kicker */}
       <div className="expeditions-header-meta mono">
-        <span className="meta-tag">[ FIELD EXPEDITIONS ]</span>
-        <span className="meta-sub">EXPERIENCES, COMPETITIONS, ACHIEVEMENTS &amp; CREDENTIALS</span>
+        <span className="meta-tag">[ PROJECTS &amp; EXPERIENCE ]</span>
+        <span className="meta-sub">PRACTICAL WORK, COMPETITIONS &amp; LEADERSHIP</span>
       </div>
 
       {/* Main Two-Column Scrapbook Workspace: Left Timeline Rail + Right Scrapbook Board */}
@@ -57,7 +58,7 @@ export default function FieldExpeditions({ academic }: FieldExpeditionsProps) {
               <span className="node-dot">02</span>
               <div className="node-info">
                 <span className="node-date">2026.01</span>
-                <span className="node-label">WATER TELEMETRY</span>
+                <span className="node-label">SMART WATER IOT</span>
               </div>
             </div>
 
@@ -89,7 +90,7 @@ export default function FieldExpeditions({ academic }: FieldExpeditionsProps) {
               <span className="node-dot">06</span>
               <div className="node-info">
                 <span className="node-date">ONGOING</span>
-                <span className="node-label">ROLES &amp; CREDENTIALS</span>
+                <span className="node-label">ROLES &amp; COMMUNITY</span>
               </div>
             </div>
           </div>
@@ -101,13 +102,6 @@ export default function FieldExpeditions({ academic }: FieldExpeditionsProps) {
           
           {/* Subtle Desk Texture & Guide Grid */}
           <div className="board-grid-pattern" aria-hidden="true" />
-
-          {/* Sticky Desk Note */}
-          <div className="board-sticky-note hand" aria-hidden="true">
-            <div className="note-pin" />
-            <p>“Engineering happens where code touches physics.”</p>
-            <span className="mono signature">— S/Lab desk</span>
-          </div>
 
           {/* ════════════════════════════════════════════════════════════
               01 / ACADEMIC JOURNEY — B.Tech Journey Begins (Polaroid + Paper)
@@ -132,10 +126,10 @@ export default function FieldExpeditions({ academic }: FieldExpeditionsProps) {
             </div>
 
             <h3 className="card-title serif">B.Tech Journey Begins</h3>
-            <div className="card-subtitle mono">Lovely Professional University</div>
+            <div className="card-subtitle mono">Lovely Professional University · Year {currentYear} · Semester {currentSemester} of {totalSemesters}</div>
 
             <p className="card-body-text">
-              Pursuing B.Tech in Computer Science &amp; Engineering with specialization in <strong>Artificial Intelligence &amp; Machine Learning</strong>. Grounded in algorithms, sensor architectures, and autonomous systems.
+              Pursuing B.Tech in <strong>Artificial Intelligence &amp; Machine Learning</strong>. Grounded in core data structures, algorithms, sensor architectures, and machine learning models.
             </p>
 
             <div className="card-stats-pill mono">
@@ -149,7 +143,6 @@ export default function FieldExpeditions({ academic }: FieldExpeditionsProps) {
                 <div className="slot-grid-mesh" />
                 <MapPin size={24} className="slot-icon" />
               </div>
-              <span className="polaroid-caption hand">“Foundation for heavy engineering.”</span>
             </div>
           </motion.div>
 
@@ -168,7 +161,7 @@ export default function FieldExpeditions({ academic }: FieldExpeditionsProps) {
             <div className="card-fixture-tape top-center" aria-hidden="true" />
 
             <div className="card-header mono">
-              <span className="card-idx">02 / EMBEDDED PROJECT</span>
+              <span className="card-idx">02 / EMBEDDED IOT</span>
               <span className="card-date">2026.01 – 2026.03</span>
             </div>
 
@@ -176,14 +169,13 @@ export default function FieldExpeditions({ academic }: FieldExpeditionsProps) {
             
             <div className="card-tags-row mono">
               <span className="mini-tag">ESP32</span>
-              <span className="mini-tag">Arduino</span>
+              <span className="mini-tag">Arduino C++</span>
               <span className="mini-tag">IoT</span>
               <span className="mini-tag">Sensors</span>
-              <span className="mini-tag">Supabase</span>
             </div>
 
             <p className="card-body-text">
-              Engineered an automated IoT-based irrigation and reservoir awareness telemetry system. Deployed multi-sensor probes for real-time soil moisture, thermal gradient, precipitation, and ultrasonic water-level monitoring.
+              An automated IoT irrigation and reservoir monitoring system. Uses an ESP32 connected to capacitive soil moisture sensors, DS18B20 temperature probes, and ultrasonic water level detectors to automate pump control and stream live telemetry over Wi-Fi.
             </p>
 
             {/* Live-style Sensor Telemetry Readout Box */}
@@ -202,11 +194,6 @@ export default function FieldExpeditions({ academic }: FieldExpeditionsProps) {
                   <strong className="sensor-val text-blue">82% <small>STABLE</small></strong>
                 </div>
               </div>
-            </div>
-
-            <div className="card-footer-note hand">
-              <Droplets size={14} />
-              <span>“The physical world doesn&apos;t wait for a re-render.”</span>
             </div>
           </motion.div>
 
