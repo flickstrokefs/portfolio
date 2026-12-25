@@ -1,15 +1,16 @@
 'use client'
 
 import { motion, useReducedMotion } from 'framer-motion'
-import { type Academic, staticAcademic } from '@/data/content'
+import { type Academic, type SkillCompartment, staticAcademic, staticSkills } from '@/data/content'
 
 const ACCENTS = ['red', 'amber', 'olive', 'slate']
 
 interface AcademicPanelProps {
   academic: Academic
+  skills: SkillCompartment[]
 }
 
-export default function AcademicPanel({ academic }: AcademicPanelProps) {
+export default function AcademicPanel({ academic, skills }: AcademicPanelProps) {
   const shouldReduceMotion = useReducedMotion()
 
   const programme = academic?.programme || 'B.Tech Artificial Intelligence & Machine Learning'
@@ -26,10 +27,11 @@ export default function AcademicPanel({ academic }: AcademicPanelProps) {
   const cgpa = academic?.cgpa ?? staticAcademic.cgpa
   const cgpaScale = academic?.cgpaScale ?? academic?.cgpa_scale ?? staticAcademic.cgpaScale
 
-  const disciplinesList = academic?.disciplines || []
+  const skillAreas = skills.length > 0 ? skills : staticSkills
+  const skillCount = skillAreas.reduce((total, area) => total + area.skills.length, 0)
 
   return (
-    <div className="academic-dossier-wrapper" aria-label="Academic Details and Active Disciplines">
+    <div className="academic-dossier-wrapper" role="group" aria-label="Academic Details and Skills">
       {/* Main Two-Zone Dossier Layout */}
       <div className="dossier-layout">
         {/* Zone 1: The Open Academic Record Spread (Left ~65%) */}
@@ -137,36 +139,38 @@ export default function AcademicPanel({ academic }: AcademicPanelProps) {
           </div>
         </motion.div>
 
-        {/* Zone 2: Active Disciplines (Right ~35%) */}
-        <div className="active-disciplines-column">
-          <div className="disciplines-header-strip">
-            <span className="mono disciplines-title">CURRENT SUBJECTS</span>
-            <span className="mono disciplines-load-tag">{disciplinesList.length} COURSES</span>
+        {/* Zone 2: Skills grouped by practice area */}
+        <div className="active-skills-column" role="group" aria-label="Skills grouped by category">
+          <div className="skills-header-strip">
+            <span className="mono skills-header-title">SKILL AREAS</span>
+            <span className="mono skills-count-tag">{skillCount} SKILLS</span>
           </div>
 
-          <div className="disciplines-tag-stack">
-            {disciplinesList.map((item, i: number) => {
+          <div className="skill-area-stack">
+            {skillAreas.map((area, i: number) => {
               const rotation = i % 2 === 0 ? -1.2 + i * 0.3 : 1.4 - i * 0.3
               const accentColor = ACCENTS[i % ACCENTS.length]
-              const title = item.name
               return (
                 <motion.div
-                  key={i}
-                  className={`discipline-file-card tab-${accentColor}`}
+                  key={area.category}
+                  className={`skill-area-card tab-${accentColor}`}
                   style={{ transform: `rotate(${rotation}deg)` }}
-                  whileHover={{ y: -3, scale: 1.01, transition: { duration: 0.18 } }}
+                  whileHover={shouldReduceMotion ? {} : { y: -3, scale: 1.01, transition: { duration: 0.18 } }}
                 >
-                  <div className="card-main-body">
-                    <span className="card-index-num serif">{String(i + 1).padStart(2, '0')}</span>
-                    <div className="card-title-group">
-                      <h4 className="card-subject-name serif">{title}</h4>
-                      <span className="card-subtitle mono">{item.subtitle}</span>
+                  <div className="skill-area-heading">
+                    <span className="skill-area-index serif">{String(i + 1).padStart(2, '0')}</span>
+                    <div className="skill-area-title-group">
+                      <h4 className="skill-area-name serif">{area.category}</h4>
+                      <span className="skill-area-subtitle mono">{area.subtitle}</span>
                     </div>
                   </div>
-
-                  <div className={`card-tab-edge color-${accentColor}`}>
-                    <span className="grommet-rivet" />
-                    <span className="vertical-tab-label mono">ACTIVE</span>
+                  <div className="skill-chip-list">
+                    {area.skills.map((skill) => (
+                      <span className="skill-chip mono" key={skill.name}>
+                        <span>{skill.name}</span>
+                        <small>{skill.level}</small>
+                      </span>
+                    ))}
                   </div>
                 </motion.div>
               )
