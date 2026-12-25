@@ -20,11 +20,10 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-# Explicit allowed origins list (configurable via ALLOWED_ORIGINS env var on Render)
+# Set ALLOWED_ORIGINS to the exact frontend origins in production.
 default_origins = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
-    "https://portfolio-iu86.onrender.com",
 ]
 
 env_origins = os.getenv("ALLOWED_ORIGINS")
@@ -36,7 +35,6 @@ else:
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
-    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
