@@ -1,10 +1,12 @@
 import hashlib
 import hmac
 import os
+import secrets
 import time
 from fastapi import HTTPException, Request, status
 
 SESSION_COOKIE = 'slab_admin_session'
+STATE_COOKIE = 'slab_oauth_state'
 
 def _secret() -> str:
     secret = os.getenv('ADMIN_SESSION_SECRET')
@@ -19,6 +21,19 @@ def create_session(user_id: str) -> str:
     issued = str(int(time.time()))
     payload = f'{user_id}:{issued}'
     return f'{payload}.{_sign(payload)}'
+
+def create_oauth_state() -> str:
+    issued = str(int(time.time()))
+    payload = f'{secrets.token_urlsafe(24)}:{issued}'
+    return f'{payload}.{_sign(payload)}'
+
+def verify_oauth_state(value: str) -> bool:
+    try:
+        payload, signature = value.rsplit('.', 1)
+        _, issued = payload.rsplit(':', 1)
+        return hmac.compare_digest(signature, _sign(payload)) and int(time.time()) - int(issued) < 600
+    except (ValueError, TypeError):
+        return False
 
 def require_admin(request: Request) -> str:
     token = request.cookies.get(SESSION_COOKIE, '')
