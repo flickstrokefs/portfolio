@@ -11,7 +11,8 @@ CREATE TABLE IF NOT EXISTS contact_submissions (
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     ip_address VARCHAR(100),
     user_agent TEXT,
-    email_notified BOOLEAN DEFAULT FALSE
+    email_notified BOOLEAN DEFAULT FALSE,
+    is_read BOOLEAN DEFAULT FALSE
 );
 
 -- Index for chronological sorting and fast dashboard querying

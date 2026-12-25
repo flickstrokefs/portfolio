@@ -269,6 +269,7 @@ export function LabNotebook({ page = 'home' }: { page?: NotebookPage }) {
           <form onSubmit={submitContact} className="contact-form">
             <label>Name<input name="name" required placeholder="Your name" /></label>
             <label>Email<input name="email" type="email" required placeholder="you@example.com" /></label>
+            <label className="contact-honeypot" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
             <label>Message<textarea name="message" required rows={4} placeholder="Your message..." /></label>
             <button type="submit" disabled={isSubmitting} aria-busy={isSubmitting}><Send /> {isSubmitting ? 'Sending…' : 'Send message'}</button>
             <span className="mono form-status" role="status">{status && <><Radio /> {status}</>}</span>

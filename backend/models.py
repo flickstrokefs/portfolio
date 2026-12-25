@@ -74,6 +74,7 @@ class ContactRequest(BaseModel):
     name: str = Field(..., min_length=1, max_length=100, description="Sender name")
     email: EmailStr = Field(..., max_length=255, description="Sender email address")
     message: str = Field(..., min_length=1, max_length=5000, description="Message content")
+    website: str = Field(default='', max_length=200, description="Spam honeypot")
 
 class ContactResponse(BaseModel):
     ok: bool
