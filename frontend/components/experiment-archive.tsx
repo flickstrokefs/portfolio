@@ -106,13 +106,13 @@ export default function ExperimentArchive({ projects }: { projects: Project[] })
 
                 {/* LEFT SPREAD: Case Information Document */}
                 <div className="spread-page spread-page-left">
-                  {/* Stamped Watermark Header */}
+                  {/* Header */}
                   <div className="page-header-row mono">
                     <div className="classified-tag">
                       <span className="dot" />
-                      <span>CLASSIFIED // FIELD DEPLOYMENT</span>
+                      <span>PROJECT DETAILS</span>
                     </div>
-                    <span className="archive-serial">REF: {activeProject.code}-2025</span>
+                    <span className="archive-serial">{activeProject.code}</span>
                   </div>
 
                   {/* Project Title */}
@@ -120,13 +120,13 @@ export default function ExperimentArchive({ projects }: { projects: Project[] })
 
                   {/* Objective */}
                   <div className="case-field-group">
-                    <span className="case-field-label mono">OBJECTIVE //</span>
+                    <span className="case-field-label mono">DESCRIPTION</span>
                     <p className="case-objective-text serif">{activeProject.objective}</p>
                   </div>
 
                   {/* Tools / Stack */}
                   <div className="case-field-group">
-                    <span className="case-field-label mono">TOOLS / STACK //</span>
+                    <span className="case-field-label mono">TECH USED</span>
                     <div className="tools-chip-row mono">
                       {activeProject.tools.map((tool, idx) => (
                         <span key={idx} className="tool-chip">
@@ -139,18 +139,18 @@ export default function ExperimentArchive({ projects }: { projects: Project[] })
                   {/* Contribution & Outcome Two-Column Grid */}
                   <div className="case-two-col-grid">
                     <div className="case-col-cell">
-                      <span className="case-field-label mono">CONTRIBUTION //</span>
+                      <span className="case-field-label mono">WHAT I BUILT</span>
                       <p className="case-detail-text">{activeProject.contribution}</p>
                     </div>
                     <div className="case-col-cell">
-                      <span className="case-field-label mono">OUTCOME //</span>
+                      <span className="case-field-label mono">CONCRETE OUTCOME</span>
                       <p className="case-detail-text">{activeProject.outcome}</p>
                     </div>
                   </div>
 
                   {/* Key Learning Handwritten Note */}
                   <div className="case-learning-aside">
-                    <span className="case-field-label mono">KEY LEARNING //</span>
+                    <span className="case-field-label mono">KEY TAKEAWAY</span>
                     <p className="hand case-learning-quote">“{activeProject.learning}”</p>
                     <svg className="aside-red-swash" viewBox="0 0 160 10" aria-hidden="true">
                       <path d="M 4,5 Q 45,9 85,4 T 156,5" fill="none" stroke="#cf4a45" strokeWidth="1.6" strokeLinecap="round" />
@@ -183,7 +183,6 @@ export default function ExperimentArchive({ projects }: { projects: Project[] })
                         </a>
                       )}
                     </div>
-                    <span className="page-stamp-code mono">S/LAB EXP-RECORD</span>
                   </div>
                 </div>
 
@@ -198,13 +197,13 @@ export default function ExperimentArchive({ projects }: { projects: Project[] })
                     <div className="pinned-blueprint-sheet media-viewer-sheet">
                       <div className="blueprint-sheet-header mono">
                         <div className="schematic-doc-id">
-                          <span className="schematic-badge">[ SPECIMEN VISUALS ]</span>
-                          <span>EXP-{activeProject.code} // EVIDENCE</span>
+                          <span className="schematic-badge">[ SCREENSHOT ]</span>
+                          <span>{activeProject.title}</span>
                         </div>
                         <span className="schematic-status">
                           {projectImages.length > 1
-                            ? `FRAME ${activeImageIndex + 1}/${projectImages.length}`
-                            : 'FRAME 1/1'}
+                            ? `VIEW ${activeImageIndex + 1}/${projectImages.length}`
+                            : 'VIEW 1/1'}
                         </span>
                       </div>
 
@@ -284,21 +283,15 @@ export default function ExperimentArchive({ projects }: { projects: Project[] })
                           )}
                         </div>
                       </div>
-
-                      <div className="blueprint-sheet-footer mono">
-                        <span className="foot-note">PHOTOGRAPHIC LOG & ARTIFACT EVIDENCE</span>
-                        <span className="foot-rev">VERIFIED CAPTURE</span>
-                      </div>
                     </div>
                   ) : (
                     /* ── TECHNICAL SCHEMATIC FALLBACK ── */
                     <div className="pinned-blueprint-sheet">
                       <div className="blueprint-sheet-header mono">
                         <div className="schematic-doc-id">
-                          <span className="schematic-badge">[ SCHEMATIC ]</span>
-                          <span>DWG-{activeProject.code} // SYSTEM MAP</span>
+                          <span className="schematic-badge">[ ARCHITECTURE ]</span>
+                          <span>{activeProject.title}</span>
                         </div>
-                        <span className="schematic-status">REV 2.1 VERIFIED</span>
                       </div>
 
                       {/* Dedicated SVG System Map Diagram */}
@@ -307,8 +300,7 @@ export default function ExperimentArchive({ projects }: { projects: Project[] })
                       </div>
 
                       <div className="blueprint-sheet-footer mono">
-                        <span className="foot-note">ARCHITECTURE FLOW & SIGNAL PATH</span>
-                        <span className="foot-rev">SYS_BUS // VERIFIED</span>
+                        <span className="foot-note">SYSTEM ARCHITECTURE &amp; FLOW</span>
                       </div>
                     </div>
                   )}
@@ -369,7 +361,7 @@ export default function ExperimentArchive({ projects }: { projects: Project[] })
                     <div className={`folder-tab-ear tab-color-${project.accent} cursor-target`}>
                       <span className="folder-exp-code">{project.code}</span>
                       <span className="folder-tab-name">{project.title}</span>
-                      <span className="tab-open-indicator">↗ INSPECT</span>
+                      <span className="tab-open-indicator">↗ VIEW</span>
                     </div>
 
                     {/* Corner Paperclip & Dog-ear */}
@@ -382,7 +374,7 @@ export default function ExperimentArchive({ projects }: { projects: Project[] })
                     {/* Manila Folder Cover Front */}
                     <div className="folder-cover-face">
                       <div className="folder-cover-top mono">
-                        <span className="archive-stamp">[ CASE FILE ]</span>
+                        <span className="archive-stamp">[ PROJECT ]</span>
                         <span className="folder-status-pill">{project.status}</span>
                       </div>
 
@@ -398,7 +390,7 @@ export default function ExperimentArchive({ projects }: { projects: Project[] })
                           ))}
                         </div>
                         <div className="inspect-cue mono cursor-target">
-                          <span>INSPECT FILE</span>
+                          <span>VIEW PROJECT</span>
                           <ArrowUpRight size={13} />
                         </div>
                       </div>

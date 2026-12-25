@@ -91,7 +91,7 @@ export const profile: Profile = {
   institution: 'Lovely Professional University',
   year: '2024-2028',
   classification: 'Embedded Systems × Web Development × AI/ML',
-  bio: 'I am an AI/ML student who likes to move between the physical and digital worlds — wiring sensors, shaping interfaces, and teaching machines to notice useful patterns. This notebook documents the experiments, questions, and systems I am building along the way.',
+  bio: 'I am a second-year student studying Artificial Intelligence & Machine Learning at Lovely Professional University. I like building systems that bridge hardware and software—wiring sensors, writing clean web frontends, and applying machine learning to real-world data.',
   github: 'github.com/flickstrokefs',
   linkedin: 'linkedin.com/in/flickstroke',
   coding: 'leetcode.com/u/flickstroke',
@@ -109,7 +109,7 @@ export const staticAcademic: Academic = {
   registrationCode: '2024-28-LPU',
   registrationStatus: 'ACTIVE',
   recordStatus: 'VERIFIED',
-  cgpa: 9.27,
+  cgpa: 9.26,
   cgpaScale: 10.0,
   academic_span_start: 2024,
   academic_span_end: 2028,
@@ -169,11 +169,11 @@ export const staticProjects: Project[] = [
     id: 'sentinel',
     code: 'EXP-01',
     title: 'SENTINEL / NEXAURA',
-    objective: 'Design a responsive intelligence layer for monitoring complex signals.',
-    tools: ['Python', 'React', 'FastAPI'],
-    contribution: 'Mapped the system flow, built the interface, and shaped the data contracts.',
-    outcome: 'A clear prototype for turning noisy inputs into actionable alerts.',
-    learning: 'Good systems make the next decision easier, not louder.',
+    objective: 'Real-time telemetry dashboard that streams multi-sensor metrics and detects out-of-range anomalies.',
+    tools: ['Python', 'FastAPI', 'React', 'TypeScript'],
+    contribution: 'Developed SSE streaming endpoints, designed the real-time chart UI, and wrote threshold anomaly classification logic.',
+    outcome: 'Functional prototype streaming simulated sensor buffers at 20 Hz with sub-100ms UI update latency.',
+    learning: 'Real-time telemetry requires buffering and event throttling to keep frontend renders smooth.',
     accent: 'red',
     images: [
       {
@@ -194,56 +194,56 @@ export const staticProjects: Project[] = [
     id: 'aqua',
     code: 'EXP-02',
     title: 'AquaSentinel',
-    objective: 'Explore an affordable sensing system for water-quality awareness.',
-    tools: ['Arduino', 'C++', 'Sensors'],
-    contribution: 'Prototyped the sensor enclosure and wrote the first firmware loop.',
-    outcome: 'A field-ready concept for sampling, logging, and flagging anomalies.',
-    learning: 'The environment is part of the interface.',
+    objective: 'Low-cost telemetry probe for monitoring water quality (turbidity, pH, and temperature) in domestic tanks.',
+    tools: ['ESP32', 'Arduino C++', 'Sensors', 'Wi-Fi'],
+    contribution: 'Built the waterproof sensor probe assembly and programmed sensor polling and calibration routines.',
+    outcome: 'Calibrated analog voltage outputs against known reference solutions to log reliable water readings over Wi-Fi.',
+    learning: 'Analog sensor readings in liquid environments require hardware noise filtering and periodic calibration.',
     accent: 'blue',
     images: null,
-    github: null,
+    github: 'https://github.com/flickstrokefs',
     liveUrl: null
   },
   {
     id: 'miwa',
     code: 'EXP-03',
     title: 'MIWA',
-    objective: 'Build a small conversational interface that feels calm and useful.',
-    tools: ['TypeScript', 'LLMs', 'UX'],
-    contribution: 'Designed the interaction model and evaluated prompt behavior.',
-    outcome: 'A focused assistant prototype with deliberate, human-readable states.',
-    learning: 'Intelligence needs a good rhythm to feel trustworthy.',
+    objective: 'Focused conversational interface built for structured task assistance with minimal visual distractions.',
+    tools: ['TypeScript', 'Next.js', 'Tailwind CSS', 'OpenAI API'],
+    contribution: 'Built streaming message components, prompt template managers, and local conversation persistence.',
+    outcome: 'Clean assistant UI with Markdown rendering, token streaming, and zero clutter.',
+    learning: 'Prompt clarity and concise system constraints are more reliable than complex guardrails.',
     accent: 'ink',
     images: null,
-    github: null,
+    github: 'https://github.com/flickstrokefs',
     liveUrl: null
   },
   {
     id: 'avionics',
     code: 'EXP-04',
     title: 'Rocket Avionics',
-    objective: 'Understand how onboard systems report state under constraints.',
-    tools: ['Embedded C', 'Telemetry', 'CAD'],
-    contribution: 'Studied telemetry paths and documented component responsibilities.',
-    outcome: 'A systems map connecting sensor, flight computer, and ground station.',
-    learning: 'Constraints are where architecture becomes visible.',
+    objective: 'Onboard flight computer payload to record apogee, 3-axis acceleration, and descent speed during model rocket launches.',
+    tools: ['Embedded C++', 'BMP280', 'MPU6050', 'MicroSD'],
+    contribution: 'Wrote the non-blocking flight logger firmware and configured high-frequency sensor interrupts.',
+    outcome: 'Verified 50 Hz flight data logging to SD storage with zero dropped packets across test drops.',
+    learning: 'High vibration requires strict mechanical dampening and fail-safe power supplies.',
     accent: 'blue',
     images: null,
-    github: null,
+    github: 'https://github.com/flickstrokefs',
     liveUrl: null
   },
   {
     id: 'heartbeat',
     code: 'EXP-05',
     title: 'Heartbeat Keychain',
-    objective: 'Make a tiny object that turns biometric rhythm into a tactile signal.',
-    tools: ['ESP32', 'Pulse sensor', '3D print'],
-    contribution: 'Created the interaction prototype and tested low-power behavior.',
-    outcome: 'A pocket-sized experiment in personal, ambient feedback.',
-    learning: 'Small interfaces can carry surprisingly human stories.',
+    objective: 'Compact pocket-sized gadget that reads finger pulse via optical sensor and mirrors the rhythm with a vibration motor.',
+    tools: ['ESP32-C3', 'Pulse Sensor', 'Vibration Motor', 'C++'],
+    contribution: 'Prototyped the PCB layout, implemented peak-detection filtering, and tuned PWM vibration strength.',
+    outcome: 'Working battery-powered prototype providing instant tactile pulse feedback.',
+    learning: 'Optical pulse signals contain motion artifacts that require threshold dynamic smoothing.',
     accent: 'red',
     images: null,
-    github: null,
+    github: 'https://github.com/flickstrokefs',
     liveUrl: null
   }
 ]
@@ -281,19 +281,19 @@ export const responsibilities: string[] = staticResponsibilities
 
 export const staticRoadmap: RoadmapItem[] = [
   {
-    label: 'NOW / SEM 03',
-    title: 'Embedded Linux & Spatial Vision',
-    detail: 'Building deterministic pipelines on ARM targets and exploring OpenCV sensor fusion.'
+    label: 'CURRENT FOCUS',
+    title: 'Embedded Linux & Edge Computing',
+    detail: 'Building deterministic pipelines on ARM targets and exploring embedded Linux environments for robotics.'
   },
   {
-    label: 'NEXT / SEM 04',
-    title: 'Edge Tensor Runtime & Low-Power RF',
-    detail: 'Quantizing neural network weights for microcontrollers using micro-TVM and LoRa.'
+    label: 'NEXT UP',
+    title: 'Applied Machine Learning',
+    detail: 'Training and deploying lightweight neural networks and computer vision models on microcontrollers and edge hardware.'
   },
   {
-    label: 'LATER / YEARS 03-04',
-    title: 'Autonomous System Deployment',
-    detail: 'Field validation of multi-agent robotic networks under unreliable link conditions.'
+    label: 'FUTURE',
+    title: 'Multi-Agent Systems & Telemetry',
+    detail: 'Designing reliable communication protocols and telemetry tracking for autonomous sensor nodes.'
   }
 ]
 
