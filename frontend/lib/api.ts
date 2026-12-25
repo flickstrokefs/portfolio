@@ -132,7 +132,7 @@ export async function fetchProjects(): Promise<Project[]> {
       ? (raw as { projects: unknown[] }).projects
       : [])
 
-  if (!list.length) return staticProjects
+  if (!list.length) return []
 
   return list.map((item, i) => {
     const p = item as Partial<Project> & Record<string, unknown>

@@ -67,6 +67,7 @@ function Section({ id, label, title, children, blueprint = false }: { id: string
 
 export function LabNotebook({ page = 'home' }: { page?: NotebookPage }) {
   const [status, setStatus] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
   const [isInsideProjects, setIsInsideProjects] = useState(false)
   const reduceMotion = useReducedMotion()
 
@@ -146,7 +147,9 @@ export function LabNotebook({ page = 'home' }: { page?: NotebookPage }) {
 
   async function submitContact(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    setStatus('Sending...')
+    if (isSubmitting) return
+    setIsSubmitting(true)
+    setStatus('Sending your note…')
     const formElement = e.currentTarget
     const form = new FormData(formElement)
     const payload = Object.fromEntries(form)
@@ -165,11 +168,19 @@ export function LabNotebook({ page = 'home' }: { page?: NotebookPage }) {
       }
     } catch {
       setStatus('Failed to send. Please email directly.')
+    } finally {
+      setIsSubmitting(false)
     }
   }
 
   return (
-    <main>
+    <motion.main
+      key={page}
+      className={`notebook-page page-${page}`}
+      initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: reduceMotion ? 0 : 0.28, ease: 'easeOut' }}
+    >
       <nav className="lab-nav">
         <Link href="/" className="nav-mark">S / LAB<span>_</span></Link>
         <div className="nav-links">
@@ -283,13 +294,13 @@ export function LabNotebook({ page = 'home' }: { page?: NotebookPage }) {
 
       <Section id="credentials" label="07 / CREDENTIALS" title="Memberships &amp; credentials.">
         <div className="credential-grid">
-          {credentialsList.map((credential, index) => (
+          {credentialsList.length ? credentialsList.map((credential, index) => (
             <div className="credential" key={`${credential}-${index}`}>
               <span className="mono">RECORD / {String(index + 1).padStart(2, '0')}</span>
               <strong>{credential}</strong>
               <span className="verified">ON FILE</span>
             </div>
-          ))}
+          )) : <div className="empty-state mono" role="status"><span aria-hidden="true">[ — ]</span><strong>No credentials on file yet.</strong><p>New records will appear here when they are added.</p></div>}
         </div>
       </Section>
 
@@ -319,7 +330,7 @@ export function LabNotebook({ page = 'home' }: { page?: NotebookPage }) {
             <label>Name<input name="name" required placeholder="Your name" /></label>
             <label>Email<input name="email" type="email" required placeholder="you@example.com" /></label>
             <label>Message<textarea name="message" required rows={4} placeholder="Your message..." /></label>
-            <button type="submit"><Send /> {status || 'Send message'}</button>
+            <button type="submit" disabled={isSubmitting} aria-busy={isSubmitting}><Send /> {isSubmitting ? 'Sending…' : 'Send message'}</button>
             <span className="mono form-status" role="status">{status && <><Radio /> {status}</>}</span>
           </form>
         </div>
@@ -331,7 +342,7 @@ export function LabNotebook({ page = 'home' }: { page?: NotebookPage }) {
         <span className="hand">Building across hardware &amp; software.</span>
         <Link href="/"><ArrowUp /> home</Link>
       </footer>
-    </main>
+    </motion.main>
   )
 }
 
