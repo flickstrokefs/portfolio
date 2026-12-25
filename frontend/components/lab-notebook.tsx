@@ -18,14 +18,6 @@ import {
   type SkillCompartment,
   type RoadmapItem
 } from '@/data/content'
-import {
-  fetchProfile,
-  fetchAcademic,
-  fetchProjects,
-  fetchSkills,
-  fetchCredentials,
-  fetchRoadmap
-} from '@/lib/api'
 
 const SplitFlapText = dynamic(() => import('./split-flap-text'))
 const Lanyard = dynamic(() => import('./lanyard'), {
@@ -75,12 +67,12 @@ export function LabNotebook({ page = 'home' }: { page?: NotebookPage }) {
   const [displayYear, setDisplayYear] = useState<number | null>(null)
   const reduceMotion = useReducedMotion()
 
-  const [profileData, setProfileData] = useState<Profile>(staticProfile)
-  const [academicData, setAcademicData] = useState<Academic>(staticAcademic)
-  const [skillsList, setSkillsList] = useState<SkillCompartment[]>(staticSkills)
-  const [projectsList, setProjectsList] = useState<Project[]>(staticProjects)
-  const [credentialsList, setCredentialsList] = useState<string[]>(staticResponsibilities)
-  const [roadmapList, setRoadmapList] = useState<RoadmapItem[]>(staticRoadmap)
+  const profileData = staticProfile
+  const academicData = staticAcademic
+  const skillsList = staticSkills
+  const projectsList = staticProjects
+  const credentialsList = staticResponsibilities
+  const roadmapList = staticRoadmap
 
   useEffect(() => {
     setDisplayYear(new Date().getFullYear())
@@ -89,27 +81,7 @@ export function LabNotebook({ page = 'home' }: { page?: NotebookPage }) {
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
     }
 
-    let isMounted = true
-    const requests: Promise<unknown>[] = []
-    const load = <T,>(request: Promise<T>, update: (value: T) => void) => {
-      requests.push(request.then(value => { if (isMounted) update(value) }))
-    }
-
-    if (page === 'home' || page === 'projects' || page === 'contact') {
-      load(fetchProfile(), setProfileData)
-    }
-    if (page === 'about' || page === 'field-notes') {
-      load(fetchAcademic(), setAcademicData)
-    }
-    if (page === 'about') load(fetchSkills(), setSkillsList)
-    if (page === 'projects') load(fetchProjects(), setProjectsList)
-    if (page === 'field-notes') {
-      load(fetchCredentials(), setCredentialsList)
-      load(fetchRoadmap(), setRoadmapList)
-    }
-
-    Promise.allSettled(requests)
-    return () => { isMounted = false }
+    return () => undefined
   }, [page])
 
   const displayYearLabel = displayYear?.toString() ?? '\u00a0\u00a0\u00a0\u00a0'

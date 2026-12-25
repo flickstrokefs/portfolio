@@ -71,6 +71,7 @@ export interface Project {
   images?: ProjectImage[] | null
   github?: string | null
   liveUrl?: string | null
+  status?: string
 }
 
 export interface Achievement {
