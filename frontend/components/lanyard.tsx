@@ -162,7 +162,7 @@ function Band({ maxSpeed = 50, minSpeed = 0, isMobile = false }: { maxSpeed?: nu
   const [trainer, setTrainer] = useState<HTMLCanvasElement | null>(null)
   useEffect(() => drawTrainerCard(setTrainer), [])
   const cardTexture = useMemo(
-    () => createCardAtlasTexture((trainer ?? frontCardTexture.image) as CanvasImageSource, backCardTexture.image as CanvasImageSource),
+    () => createCardAtlasTexture(frontCardTexture.image as CanvasImageSource, (trainer ?? backCardTexture.image) as CanvasImageSource),
     [trainer, frontCardTexture, backCardTexture]
   )
   const strapCustomTexture = useMemo(() => createStrapTexture(), [])

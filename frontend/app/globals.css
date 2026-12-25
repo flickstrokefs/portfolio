@@ -4566,6 +4566,14 @@ button, input, textarea { font: inherit; }
 }
 .scenario-msg { position: fixed; z-index: 50; left: 50%; bottom: 3.5rem; transform: translateX(-50%); width: min(92vw, 30rem); padding: .8rem; background: #0b1726f2; color: #cfe6ff; border: 1px solid #7fb2e5; font-family: var(--font-mono); font-size: .8rem; }
 .tbc { position: fixed; z-index: 19; right: .5rem; bottom: .5rem; pointer-events: none; background: #e6c272; color: #171b20; padding: .2rem .6rem; font-family: var(--font-mono); font-size: .7rem; transform: rotate(-3deg); }
+.play-page { min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 1rem; padding: 1.5rem; background: var(--paper); color: var(--ink); }
+.play-coming-soon { position: relative; width: min(92vw, 36rem); padding: clamp(1.5rem, 7vw, 3rem); border: 1px solid #a99b7a; background: linear-gradient(145deg, #faf7ee, #eee8d8); box-shadow: 8px 10px 0 rgba(23, 27, 32, .12); text-align: center; }
+.play-coming-soon::before { content: ''; position: absolute; inset: .55rem; border: 1px dashed rgba(166, 49, 47, .4); pointer-events: none; }
+.play-coming-soon > * { position: relative; }
+.play-coming-soon > span { color: var(--red); font-size: .65rem; letter-spacing: .12em; }
+.play-coming-soon h1 { margin: 1.2rem 0 .65rem; color: var(--navy); font: 2.5rem/1 var(--font-serif); }
+.play-coming-soon p { margin: 0 0 1.3rem; color: #4c5661; }
+.play-coming-soon strong { color: var(--red); font-size: .7rem; letter-spacing: .12em; }
 @media (max-width: 600px) {
   .nav-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem .6rem; }
   .nav-links a { font-size: .68rem; }
