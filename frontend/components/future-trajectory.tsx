@@ -92,7 +92,7 @@ export default function FutureTrajectory({ roadmap }: FutureTrajectoryProps) {
               <motion.div
                 key={item.label || idx}
                 className={`trajectory-milestone-column stage-${item.label.toLowerCase()} ${isNow ? 'is-active-stage' : ''}`}
-                initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+                initial={{ opacity: 1, y: 0 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.5, delay: delayTime, ease: 'easeOut' }}
               >

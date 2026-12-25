@@ -33,9 +33,18 @@ export default function BulletinBoard({ profile }: BulletinBoardProps) {
   const reduceMotion = useReducedMotion()
   const boardRef = useRef<HTMLDivElement>(null)
   const [pinPositions, setPinPositions] = useState<{ [key: string]: { x: number; y: number } }>({})
+  const [isCoarsePointer, setIsCoarsePointer] = useState(false)
   const dragStartPosRef = useRef<{ [key: string]: { x: number; y: number } }>({})
   const isDraggingRef = useRef<{ [key: string]: boolean }>({})
   const animFrameRef = useRef<number | null>(null)
+
+  useEffect(() => {
+    const query = window.matchMedia('(pointer: coarse)')
+    const updatePointer = () => setIsCoarsePointer(query.matches)
+    updatePointer()
+    query.addEventListener('change', updatePointer)
+    return () => query.removeEventListener('change', updatePointer)
+  }, [])
 
   const notesConfig: NoteConfig[] = useMemo(() => [
     {
@@ -225,7 +234,7 @@ export default function BulletinBoard({ profile }: BulletinBoardProps) {
       {notesConfig.map((note) => (
         <motion.div
           key={note.id}
-          drag={!reduceMotion}
+          drag={!reduceMotion && !isCoarsePointer}
           dragConstraints={boardRef}
           dragElastic={0.08}
           dragMomentum={false}
@@ -306,7 +315,7 @@ export default function BulletinBoard({ profile }: BulletinBoardProps) {
 
       {/* Decorative Pinned Field Scrap (Adds authentic investigative atmosphere) */}
       <motion.div
-        drag={!reduceMotion}
+        drag={!reduceMotion && !isCoarsePointer}
         dragConstraints={boardRef}
         dragElastic={0.08}
         onDrag={triggerUpdate}
