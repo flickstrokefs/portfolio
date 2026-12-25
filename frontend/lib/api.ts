@@ -110,6 +110,7 @@ export async function fetchAcademic(): Promise<Academic> {
     recordStatus: recStatus,
     cgpa: cgpaVal,
     cgpaScale: cgpaScaleVal,
+    enrollmentStart: String(raw.enrollmentStart || raw.enrollment_start || `${resolvedSpanStart}-08`),
     disciplines,
     // snake_case aliases for compatibility
     academic_span_start: resolvedSpanStart,
@@ -119,7 +120,8 @@ export async function fetchAcademic(): Promise<Academic> {
     registration_code: regCode,
     registration_status: regStatus,
     record_status: recStatus,
-    cgpa_scale: cgpaScaleVal
+    cgpa_scale: cgpaScaleVal,
+    enrollment_start: String(raw.enrollmentStart || raw.enrollment_start || `${resolvedSpanStart}-08`)
   }
 }
 

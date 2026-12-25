@@ -152,7 +152,7 @@ export default function Lanyard({ position = [0, 0, 18], gravity = [0, -40, 0], 
 function Band({ maxSpeed = 50, minSpeed = 0, isMobile = false }: { maxSpeed?: number; minSpeed?: number; isMobile?: boolean }) {
   const band = useRef<any>(null), fixed = useRef<any>(null), j1 = useRef<any>(null), j2 = useRef<any>(null), j3 = useRef<any>(null), card = useRef<any>(null)
   const vec = new THREE.Vector3(), ang = new THREE.Vector3(), rot = new THREE.Vector3(), dir = new THREE.Vector3()
-  const segmentProps = { type: 'dynamic' as const, canSleep: true, colliders: false, angularDamping: 4, linearDamping: 4 }
+  const segmentProps = { type: 'dynamic' as const, canSleep: true, angularDamping: 4, linearDamping: 4 }
   const { nodes, materials } = useGLTF('/card.glb') as any
   const stockTexture = useTexture('/lanyard.png')
   const [frontCardTexture, backCardTexture] = useTexture([
@@ -334,7 +334,10 @@ function Band({ maxSpeed = 50, minSpeed = 0, isMobile = false }: { maxSpeed?: nu
       </RigidBody>
     </group>
     <mesh ref={band}>
+      {/* meshline registers custom JSX elements at runtime. */}
+      {/* @ts-expect-error meshline custom JSX element */}
       <meshLineGeometry />
+      {/* @ts-expect-error meshline custom JSX element */}
       <meshLineMaterial
         color="white"
         depthTest={false}
