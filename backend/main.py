@@ -24,13 +24,12 @@ app = FastAPI(
 default_origins = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
+    "https://portfolio.sudhanshuvermafs.workers.dev",
 ]
 
 env_origins = os.getenv("ALLOWED_ORIGINS")
-if env_origins:
-    origins = [orig.strip() for orig in env_origins.split(",") if orig.strip()]
-else:
-    origins = default_origins
+configured_origins = [orig.strip() for orig in env_origins.split(",") if orig.strip()] if env_origins else []
+origins = list(dict.fromkeys([*default_origins, *configured_origins]))
 
 app.add_middleware(
     CORSMiddleware,
