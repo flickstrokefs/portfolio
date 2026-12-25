@@ -19,7 +19,7 @@ export default function ReaderLayer() {
   useEffect(() => {
     let typed = ''
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key.length !== 1 || event.ctrlKey || event.metaKey || event.altKey) return
+      if (typeof event.key !== 'string' || event.key.length !== 1 || event.ctrlKey || event.metaKey || event.altKey) return
       typed = `${typed}${event.key.toLowerCase()}`.slice(-3)
       if (typed === 'orv') {
         setOpen(true)
