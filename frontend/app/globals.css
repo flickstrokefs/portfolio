@@ -4431,3 +4431,13 @@ button, input, textarea { font: inherit; }
 
 
 
+/* Separate notebook routes */
+.nav-links a[aria-current='page'] { color: #e7aaa3; text-decoration: underline; text-underline-offset: .35rem; }
+.lab-nav a:focus-visible { outline: 2px solid #e7aaa3; outline-offset: 4px; }
+@media (max-width: 760px) {
+  .lab-nav { gap: .75rem; }
+  .nav-links { display: flex; flex: 1; justify-content: flex-end; gap: .8rem; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a { flex: 0 0 auto; font-size: .58rem; }
+  .nav-status { display: none; }
+}
