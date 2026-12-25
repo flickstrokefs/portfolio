@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { normalizeApiBaseUrl } from '@/lib/api-url'
 
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null)
@@ -14,7 +15,7 @@ export async function POST(request: Request) {
 
   // Priority: BACKEND_API_URL -> NEXT_PUBLIC_API_URL -> local FastAPI
   const rawUrl = process.env.BACKEND_API_URL || process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000'
-  const primaryUrl = rawUrl.replace(/\/$/, '')
+  const primaryUrl = normalizeApiBaseUrl(rawUrl)
 
   // Build candidate URLs (include 127.0.0.1 if localhost was provided to prevent Node.js IPv6 ECONNREFUSED)
   const candidateUrls = [primaryUrl]
@@ -29,7 +30,7 @@ export async function POST(request: Request) {
       const controller = new AbortController()
       const timeoutId = setTimeout(() => controller.abort(), 6000)
 
-      const targetEndpoint = `${baseUrl}/api/v1/contact`
+      const targetEndpoint = `${baseUrl}/contact`
       const res = await fetch(targetEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
