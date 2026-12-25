@@ -45,7 +45,7 @@
   },
   "projects": [
     {
-      "id": "sentinel-",
+      "id": "sentinel",
       "code": "EXP-01",
       "title": "SENTINEL / NEXAURA",
       "objective": "Real-time telemetry dashboard that streams multi-sensor metrics and detects out-of-range anomalies.",
@@ -213,7 +213,7 @@
           "level": "Beginner"
         },
         {
-          "name": "Promp edhkwedvek t Design",
+          "name": "Prompt Design",
           "level": "Beginner"
         }
       ]
