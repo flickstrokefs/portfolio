@@ -1,6 +1,6 @@
 {
   "profile": {
-    "name": "Sudhanshu",
+    "name": "Sudhanshu Verma",
     "role": "B.Tech AI/ML · Multidisciplinary Systems",
     "institution": "Lovely Professional University",
     "year": "2024-2028",
@@ -23,7 +23,7 @@
     "registration_status": "ACTIVE",
     "record_status": "VERIFIED",
     "cgpa": 9.26,
-    "cgpa_scale": 10.0,
+    "cgpa_scale": 10,
     "disciplines": [
       {
         "name": "Data Structures",
