@@ -4575,7 +4575,7 @@ button, input, textarea { font: inherit; }
 .play-coming-soon p { margin: 0 0 1.3rem; color: #4c5661; }
 .play-coming-soon strong { color: var(--red); font-size: .7rem; letter-spacing: .12em; }
 @media (max-width: 600px) {
-  .nav-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem .6rem; }
-  .nav-links a { font-size: .68rem; }
+  .nav-links { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .2rem .05rem; }
+  .nav-links a { font-size: clamp(.52rem, 2.4vw, .68rem); }
   .nav-status { display: none; }
 }
