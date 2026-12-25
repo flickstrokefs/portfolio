@@ -1,4 +1,4 @@
-// Original trainer card. Put your own image at public/assets/my-card.png to use it instead.
+// Draw an original trainer card for the reverse of the existing lanyard badge.
 export function drawTrainerCard(onReady: (c: HTMLCanvasElement) => void) {
   const c = document.createElement('canvas'); c.width = 1000; c.height = 1400
   const g = c.getContext('2d')!
@@ -15,8 +15,5 @@ export function drawTrainerCard(onReady: (c: HTMLCanvasElement) => void) {
   text('⚡ Solder Strike          60', 80, 940, 46); text('Breaks it, then fixes it.', 80, 995, 34)
   text('★ Third Way to Survive  120', 80, 1100, 46); text('Debugs until the scenario ends.', 80, 1155, 34)
   text('weakness: 8 a.m. class', 80, 1300, 34, '#67655d')
-  const img = new Image()
-  img.onload = () => { g.drawImage(img, 0, 0, 1000, 1400); onReady(c) }
-  img.onerror = () => onReady(c)
-  img.src = '/assets/my-card.png'
+  onReady(c)
 }

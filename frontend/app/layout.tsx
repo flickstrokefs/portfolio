@@ -16,5 +16,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { colorScheme: 'light', themeColor: '#eee8d8' }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className="bg-background" data-scroll-behavior="smooth"><body className={`${serif.variable} ${mono.variable} ${hand.variable} antialiased`}>{children}<ReaderLayer /></body></html>
+  return <html lang="en" className="bg-background" data-scroll-behavior="smooth"><body className={`${serif.variable} ${mono.variable} ${hand.variable} antialiased`}><ReaderLayer />{children}</body></html>
 }

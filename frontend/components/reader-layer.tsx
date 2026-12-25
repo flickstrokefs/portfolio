@@ -1,8 +1,19 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { usePathname } from 'next/navigation'
+
+const messages: Record<string, string> = {
+  '/': 'A new reader has entered the scenario.',
+  '/about': 'Exclusive Skill [Character List] activated.',
+  '/projects': 'The constellation “Midnight Debugger” sponsors 500 coins.',
+  '/field-notes': 'Main Scenario #2: Survive the semester. Difficulty: A.',
+  '/contact': 'Several constellations want you to send a message.',
+  '/play': 'Hidden Scenario unlocked.',
+}
 
 export default function ReaderLayer() {
+  const path = usePathname()
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
@@ -26,8 +37,8 @@ export default function ReaderLayer() {
     return () => window.clearTimeout(timer)
   }, [open])
 
-  return <>
-    {open && <button className="scenario-msg" onClick={() => setOpen(false)}>A new reader has entered the scenario.</button>}
-    <div className="tbc">⬅ TO BE CONTINUED</div>
-  </>
+  return <aside className="reader-layer" aria-live="polite" aria-atomic="true">
+    {open && <button className="scenario-msg" onClick={() => setOpen(false)}>[{messages[path] ?? 'The story continues.'}]</button>}
+    <span className="tbc">← TO BE CONTINUED</span>
+  </aside>
 }
