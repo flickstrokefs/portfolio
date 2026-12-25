@@ -2,7 +2,7 @@ import os
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from routers import profile, projects, skills, contact
+from routers import profile, projects, skills, contact, admin
 from database import init_db
 
 @asynccontextmanager
@@ -44,6 +44,7 @@ app.include_router(profile.router)
 app.include_router(projects.router)
 app.include_router(skills.router)
 app.include_router(contact.router)
+app.include_router(admin.router)
 
 @app.get("/", tags=["Health"])
 def root_endpoint():
