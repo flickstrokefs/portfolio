@@ -201,7 +201,7 @@ export function LabNotebook({ page = 'home' }: { page?: NotebookPage }) {
       </Section>
 
       <Section id="academic" label="02 / EDUCATION" title="Academic record." blueprint>
-        <AcademicPanel academic={academicData} skills={skillsList} />
+        <AcademicPanel academic={academicData} />
       </Section>
 
       <Section id="skills" label="03 / SKILLS" title="Technical skills.">
