@@ -2,14 +2,22 @@
 
 import { useEffect, useState } from 'react'
 
-const API = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000/api/v1'
+const configuredApi = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000'
+const API = `${configuredApi.replace(/\/+$/, '').replace(/(?:\/api\/v1)+$/i, '')}/api/v1`
 
 export default function AdminPage() {
   const [content, setContent] = useState('')
   const [messages, setMessages] = useState<Array<{ id: number; name: string; email: string; message: string; is_read: boolean }>>([])
   const [status, setStatus] = useState('')
   async function load() {
-    const [contentResponse, messagesResponse] = await Promise.all([fetch(`${API}/admin/content`), fetch(`${API}/admin/messages`)] )
+    let contentResponse: Response
+    let messagesResponse: Response
+    try {
+      ;[contentResponse, messagesResponse] = await Promise.all([fetch(`${API}/admin/content`), fetch(`${API}/admin/messages`)])
+    } catch {
+      setStatus(`Cannot reach the backend at ${API}. Start the backend container on port 8000.`)
+      return
+    }
     if (contentResponse.status === 401) { window.location.href = `${API}/admin/auth/github`; return }
     if (contentResponse.ok) setContent(JSON.stringify(await contentResponse.json(), null, 2))
     if (messagesResponse.ok) setMessages(await messagesResponse.json())
