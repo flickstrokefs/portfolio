@@ -57,7 +57,7 @@ export default function ExperimentArchive({ projects }: { projects: Project[] })
           <span>PROJECT ARCHIVE</span>
         </div>
         <div className="workbench-actions">
-          <span>{selectedId ? 'CASE FILE OPEN FOR INSPECTION' : 'CLICK OR TAP ANY CASE FILE TO OPEN SPREAD'}</span>
+          <span>{selectedId ? 'CASE FILE OPEN FOR INSPECTION' : 'SELECT A CASE FILE TO OPEN THE SPREAD'}</span>
           {selectedId && (
             <button
               onClick={() => setSelectedId(null)}

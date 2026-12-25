@@ -129,7 +129,7 @@ export default function Play() {
   return <main className="play-page">
     <Link href="/" className="mono">← back to the notebook</Link>
     {isMobile ? <>
-      <p className="mono">Dodge the scenario fragments. Move with ← → or A/D, or drag on the screen.</p>
+      <p className="mono">Dodge the scenario fragments. Move with ← → or A/D, or slide across the screen.</p>
       <canvas ref={ref} width={360} height={480} style={{ width: 'min(92vw, 360px, 52dvh)', touchAction: 'none' }} />
       <button className="mono" onClick={() => setRun((value) => value + 1)}>↻ Regress and retry</button>
     </> : <section className="play-coming-soon">

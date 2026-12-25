@@ -4590,3 +4590,4 @@ button, input, textarea { font: inherit; }
   .nav-links a { font-size: clamp(.52rem, 2.4vw, .68rem); }
   .nav-status { display: none; }
 }
+.contact-form input, .contact-form textarea { font-size: 16px; }

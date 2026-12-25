@@ -75,15 +75,6 @@ export default function BulletinBoard({ profile }: BulletinBoardProps) {
       color: '#f3e8c6'
     },
     {
-      id: 'resume',
-      label: 'RESUME',
-      value: 'PDF / available soon',
-      url: '#contact',
-      initialPos: { top: '54%', left: '16%' },
-      initialRot: 3.6,
-      color: '#f8f2de'
-    },
-    {
       id: 'email',
       label: 'EMAIL',
       value: profile.email || 'sudhanshuvermafs@gmail.com',
@@ -103,7 +94,7 @@ export default function BulletinBoard({ profile }: BulletinBoardProps) {
     const height = boardRect.height || 600
 
     const newPositions: { [key: string]: { x: number; y: number } } = {}
-    const noteIds = ['github', 'linkedin', 'coding', 'resume', 'email', 'scrap-note']
+    const noteIds = ['github', 'linkedin', 'coding', 'email', 'scrap-note']
     let hasChanged = false
 
     noteIds.forEach(id => {
@@ -223,11 +214,9 @@ export default function BulletinBoard({ profile }: BulletinBoardProps) {
         {/* GitHub -> Coding (Repositories connected to algorithm practice) */}
         {renderString('github', 'coding', 32)}
         {/* GitHub -> Resume (Projects feed into CV) */}
-        {renderString('github', 'resume', 24)}
         {/* LinkedIn -> Email (Professional channel to direct dispatch) */}
         {renderString('linkedin', 'email', 28)}
         {/* Resume -> Scrap note */}
-        {renderString('resume', 'scrap-note', 18)}
       </svg>
 
       {/* 5 Physical Draggable Sticky Notes */}
