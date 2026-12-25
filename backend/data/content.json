@@ -25,10 +25,22 @@
     "cgpa": 9.26,
     "cgpa_scale": 10.0,
     "disciplines": [
-      { "name": "Data Structures", "subtitle": "Algorithms · Complexity" },
-      { "name": "Computer Vision", "subtitle": "Spatial Signal Processing" },
-      { "name": "Embedded Systems", "subtitle": "Firmware · Hardware Control" },
-      { "name": "Human-Computer Int.", "subtitle": "Ergonomics · Interface Models" }
+      {
+        "name": "Data Structures",
+        "subtitle": "Algorithms · Complexity"
+      },
+      {
+        "name": "Computer Vision",
+        "subtitle": "Spatial Signal Processing"
+      },
+      {
+        "name": "Embedded Systems",
+        "subtitle": "Firmware · Hardware Control"
+      },
+      {
+        "name": "Human-Computer Int.",
+        "subtitle": "Ergonomics · Interface Models"
+      }
     ]
   },
   "projects": [
@@ -37,7 +49,12 @@
       "code": "EXP-01",
       "title": "SENTINEL / NEXAURA",
       "objective": "Real-time telemetry dashboard that streams multi-sensor metrics and detects out-of-range anomalies.",
-      "tools": ["Python", "FastAPI", "React", "TypeScript"],
+      "tools": [
+        "Python",
+        "FastAPI",
+        "React",
+        "TypeScript"
+      ],
       "contribution": "Developed SSE streaming endpoints, designed the real-time chart UI, and wrote threshold anomaly classification logic.",
       "outcome": "Functional prototype streaming simulated sensor buffers at 20 Hz with sub-100ms UI update latency.",
       "learning": "Real-time telemetry requires buffering and event throttling to keep frontend renders smooth.",
@@ -62,7 +79,12 @@
       "code": "EXP-02",
       "title": "AquaSentinel",
       "objective": "Low-cost telemetry probe for monitoring water quality (turbidity, pH, and temperature) in domestic tanks.",
-      "tools": ["ESP32", "Arduino C++", "Sensors", "Wi-Fi"],
+      "tools": [
+        "ESP32",
+        "Arduino C++",
+        "Sensors",
+        "Wi-Fi"
+      ],
       "contribution": "Built the waterproof sensor probe assembly and programmed sensor polling and calibration routines.",
       "outcome": "Calibrated analog voltage outputs against known reference solutions to log reliable water readings over Wi-Fi.",
       "learning": "Analog sensor readings in liquid environments require hardware noise filtering and periodic calibration.",
@@ -76,7 +98,12 @@
       "code": "EXP-03",
       "title": "MIWA",
       "objective": "Focused conversational interface built for structured task assistance with minimal visual distractions.",
-      "tools": ["TypeScript", "Next.js", "Tailwind CSS", "OpenAI API"],
+      "tools": [
+        "TypeScript",
+        "Next.js",
+        "Tailwind CSS",
+        "OpenAI API"
+      ],
       "contribution": "Built streaming message components, prompt template managers, and local conversation persistence.",
       "outcome": "Clean assistant UI with Markdown rendering, token streaming, and zero clutter.",
       "learning": "Prompt clarity and concise system constraints are more reliable than complex guardrails.",
@@ -90,7 +117,12 @@
       "code": "EXP-04",
       "title": "Rocket Avionics",
       "objective": "Onboard flight computer payload to record apogee, 3-axis acceleration, and descent speed during model rocket launches.",
-      "tools": ["Embedded C++", "BMP280", "MPU6050", "MicroSD"],
+      "tools": [
+        "Embedded C++",
+        "BMP280",
+        "MPU6050",
+        "MicroSD"
+      ],
       "contribution": "Wrote the non-blocking flight logger firmware and configured high-frequency sensor interrupts.",
       "outcome": "Verified 50 Hz flight data logging to SD storage with zero dropped packets across test drops.",
       "learning": "High vibration requires strict mechanical dampening and fail-safe power supplies.",
@@ -104,7 +136,12 @@
       "code": "EXP-05",
       "title": "Heartbeat Keychain",
       "objective": "Compact pocket-sized gadget that reads finger pulse via optical sensor and mirrors the rhythm with a vibration motor.",
-      "tools": ["ESP32-C3", "Pulse Sensor", "Vibration Motor", "C++"],
+      "tools": [
+        "ESP32-C3",
+        "Pulse Sensor",
+        "Vibration Motor",
+        "C++"
+      ],
       "contribution": "Prototyped the PCB layout, implemented peak-detection filtering, and tuned PWM vibration strength.",
       "outcome": "Working battery-powered prototype providing instant tactile pulse feedback.",
       "learning": "Optical pulse signals contain motion artifacts that require threshold dynamic smoothing.",
@@ -119,37 +156,85 @@
       "category": "Hardware / Firmware",
       "subtitle": "Interface with reality",
       "skills": [
-        { "name": "Arduino", "level": "Intermediate" },
-        { "name": "C/C++", "level": "Intermediate" },
-        { "name": "ESP32", "level": "Beginner" },
-        { "name": "Sensors", "level": "Beginner" }
+        {
+          "name": "Arduino",
+          "level": "Intermediate"
+        },
+        {
+          "name": "C/C++",
+          "level": "Intermediate"
+        },
+        {
+          "name": "ESP32",
+          "level": "Beginner"
+        },
+        {
+          "name": "Sensors",
+          "level": "Beginner"
+        }
       ]
     },
     {
       "category": "Web Development",
       "subtitle": "Building interfaces",
       "skills": [
-        { "name": "React", "level": "Intermediate" },
-        { "name": "TypeScript", "level": "Intermediate" },
-        { "name": "Next.js", "level": "Beginner" },
-        { "name": "FastAPI", "level": "Beginner" }
+        {
+          "name": "React",
+          "level": "Intermediate"
+        },
+        {
+          "name": "TypeScript",
+          "level": "Intermediate"
+        },
+        {
+          "name": "Next.js",
+          "level": "Beginner"
+        },
+        {
+          "name": "FastAPI",
+          "level": "Beginner"
+        }
       ]
     },
     {
       "category": "AI / ML",
       "subtitle": "Teaching machines to notice",
       "skills": [
-        { "name": "Python", "level": "Intermediate" },
-        { "name": "scikit-learn", "level": "Intermediate" },
-        { "name": "Computer Vision", "level": "Beginner" },
-        { "name": "Prompt Design", "level": "Beginner" }
+        {
+          "name": "Python",
+          "level": "Intermediate"
+        },
+        {
+          "name": "scikit-learn",
+          "level": "Intermediate"
+        },
+        {
+          "name": "Computer Vision",
+          "level": "Beginner"
+        },
+        {
+          "name": "Prompt Design",
+          "level": "Beginner"
+        }
       ]
     }
   ],
   "achievements": [
-    { "date": "2026.03", "title": "IIT Mandi Rocketry Competition", "note": "National Runner-Up. Constructed high-g telemetry avionics and recovery timing." },
-    { "date": "2026.01", "title": "SPECTRA Inter-University Competition", "note": "Runner-Up for automated embedded robotics demonstration." },
-    { "date": "2024.10", "title": "Smart India Hackathon (SIH)", "note": "Nominated at university evaluation for automated sensor station prototype." }
+    {
+      "date": "2026.03",
+      "title": "IIT Mandi Rocketry Competition",
+      "note": "National Runner-Up. Constructed high-g telemetry avionics and recovery timing."
+    },
+    {
+      "date": "2026.01",
+      "title": "SPECTRA Inter-University Competition",
+      "note": "Runner-Up for automated embedded robotics demonstration."
+    },
+    {
+      "date": "2024.10",
+      "title": "Smart India Hackathon (SIH)",
+      "note": "Nominated at university evaluation for automated sensor station prototype."
+    }
   ],
   "credentials": [
     "AI Club · Core Member",
@@ -158,8 +243,20 @@
     "Peer Learning Circle · Mentor"
   ],
   "roadmap": [
-    { "label": "CURRENT FOCUS", "title": "Embedded Linux & Edge Computing", "detail": "Building deterministic pipelines on ARM targets and exploring embedded Linux environments for robotics." },
-    { "label": "NEXT UP", "title": "Applied Machine Learning", "detail": "Training and deploying lightweight neural networks and computer vision models on microcontrollers and edge hardware." },
-    { "label": "FUTURE", "title": "Multi-Agent Systems & Telemetry", "detail": "Designing reliable communication protocols and telemetry tracking for autonomous sensor nodes." }
+    {
+      "label": "CURRENT FOCUS",
+      "title": "Embedded Linux & Edge Computing",
+      "detail": "Building deterministic pipelines on ARM targets and exploring embedded Linux environments for robotics."
+    },
+    {
+      "label": "NEXT UP",
+      "title": "Applied Machine Learning",
+      "detail": "Training and deploying lightweight neural networks and computer vision models on microcontrollers and edge hardware."
+    },
+    {
+      "label": "FUTURE",
+      "title": "Multi-Agent Systems & Telemetry",
+      "detail": "Designing reliable communication protocols and telemetry tracking for autonomous sensor nodes."
+    }
   ]
 }
