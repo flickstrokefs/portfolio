@@ -68,7 +68,7 @@ export default function AcademicPanel({ academic }: AcademicPanelProps) {
               <div className="programme-section" style={{ marginTop: '1.5rem' }}>
                 <span className="field-label-coral mono">ACADEMIC TIMELINE</span>
                 <p className="mono" style={{ fontSize: '1.05rem', marginTop: '0.25rem', color: 'var(--foreground)' }}>
-                  {academicSpan} (4 Years)
+                  {academicSpan} ({totalYearsNum} Years)
                 </p>
               </div>
             </div>

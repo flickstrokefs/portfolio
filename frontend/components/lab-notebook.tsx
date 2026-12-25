@@ -71,6 +71,7 @@ export function LabNotebook({ page = 'home' }: { page?: NotebookPage }) {
   const [status, setStatus] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isInsideProjects, setIsInsideProjects] = useState(false)
+  const [displayYear, setDisplayYear] = useState<number | null>(null)
   const reduceMotion = useReducedMotion()
 
   const [profileData, setProfileData] = useState<Profile>(staticProfile)
@@ -81,6 +82,7 @@ export function LabNotebook({ page = 'home' }: { page?: NotebookPage }) {
   const [roadmapList, setRoadmapList] = useState<RoadmapItem[]>(staticRoadmap)
 
   useEffect(() => {
+    setDisplayYear(new Date().getFullYear())
     if (typeof window !== 'undefined') {
       window.scrollTo({ left: 0 })
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
@@ -108,6 +110,8 @@ export function LabNotebook({ page = 'home' }: { page?: NotebookPage }) {
     Promise.allSettled(requests)
     return () => { isMounted = false }
   }, [page])
+
+  const displayYearLabel = displayYear?.toString() ?? '\u00a0\u00a0\u00a0\u00a0'
 
   async function submitContact(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -155,14 +159,14 @@ export function LabNotebook({ page = 'home' }: { page?: NotebookPage }) {
           ))}
         </div>
         <span className="mono nav-status">
-          ● ONLINE / 2026
+          ● ONLINE / {displayYearLabel}
         </span>
       </nav>
 
       {page === 'home' && <section id="top" className="cover section-contained">
         <div className="cover-grid" />
         <div className="cover-content">
-          <div className="label-tag">PORTFOLIO · 2026</div>
+          <div className="label-tag">PORTFOLIO · {displayYearLabel}</div>
           <SplitFlapText />
           <p className="hand eyebrow">Multidisciplinary Systems &amp; Hardware</p>
           <h1>Building things<br /><em>that notice.</em></h1>
@@ -170,7 +174,7 @@ export function LabNotebook({ page = 'home' }: { page?: NotebookPage }) {
           <div className="cover-footer">
             <div className="cover-facts mono">
               <span>{profileData.institution}</span>
-              <span>B.Tech AI/ML · 2024–2028</span>
+              <span>B.Tech AI/ML · {profileData.year.replace('-', '–')}</span>
             </div>
             <div className="cover-stamp">
               STUDENT<br /><small>PORTFOLIO</small>
@@ -301,7 +305,7 @@ export function LabNotebook({ page = 'home' }: { page?: NotebookPage }) {
       </>}
 
       <footer>
-        <span className="mono">SUDHANSHU VERMA · 2026</span>
+        <span className="mono">SUDHANSHU VERMA · {displayYearLabel}</span>
         <span className="hand">Building across hardware &amp; software.</span>
         <Link href="/"><ArrowUp /> home</Link>
       </footer>
