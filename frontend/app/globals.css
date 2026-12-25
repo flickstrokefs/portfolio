@@ -24,11 +24,12 @@ button, input, textarea { font: inherit; }
 .lab-nav { position: fixed; z-index: 20; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem clamp(1rem, 4vw, 4rem); color: var(--paper); background: color-mix(in srgb, var(--navy) 92%, transparent); box-shadow: 0 1px 0 rgba(255,255,255,.12); font-family: var(--font-mono); font-size: .7rem; letter-spacing: .08em; }
 .nav-mark { font-size: 1rem; font-weight: 500; }.nav-mark span { color: #cf4a45; }.nav-links { display: flex; gap: 1.5rem; }.nav-links a:hover { text-decoration: line-through; }.nav-status { color: #d4e7f1; }
 .notebook-page { min-height: 100vh; }
-.page-about { --page-accent: #d1a550; }
-.page-projects { --page-accent: #cf4a45; }
-.page-field-notes { --page-accent: #82a9c5; }
-.page-contact { --page-accent: #d5a49d; }
-.page-about .section-kicker, .page-projects .section-kicker, .page-field-notes .section-kicker, .page-contact .section-kicker { color: var(--page-accent); }
+.page-about { --page-accent: #e6c272; --page-paper-accent: #70551b; }
+.page-projects { --page-accent: #efa39e; --page-paper-accent: #8b302d; }
+.page-field-notes { --page-accent: #a9c5dc; --page-paper-accent: #365c74; }
+.page-contact { --page-accent: #efb6af; --page-paper-accent: #824540; }
+.page-about .section-kicker, .page-projects .section-kicker, .page-field-notes .section-kicker, .page-contact .section-kicker { color: var(--page-paper-accent); }
+.notebook-page .blueprint .section-kicker { color: var(--page-accent); }
 .notebook-page .nav-links a[aria-current='page'] { color: var(--page-accent, #e7aaa3); text-decoration-color: currentColor; }
 @media (pointer: fine) {
   .page-about { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='10' cy='10' r='6' fill='none' stroke='%23d1a550' stroke-width='2'/%3E%3Cpath d='m14.5 14.5 6 6' stroke='%23d1a550' stroke-width='2'/%3E%3C/svg%3E") 10 10, auto; }
@@ -2790,7 +2791,7 @@ button, input, textarea { font: inherit; }
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  color: #807e77;
+  color: #5b554c;
   letter-spacing: 0.04em;
   white-space: nowrap;
 }

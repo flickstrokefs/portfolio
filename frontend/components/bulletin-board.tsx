@@ -263,7 +263,7 @@ export default function BulletinBoard({ profile }: BulletinBoardProps) {
           className="board-pin-note"
           tabIndex={0}
           role="button"
-          aria-label={`Inspect ${note.label}: ${note.value}`}
+          aria-label={`${note.label}: ${note.value}`}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault()
