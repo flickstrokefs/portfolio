@@ -41,7 +41,7 @@ const BulletinBoard = dynamic(() => import('./bulletin-board'))
 const FieldExpeditions = dynamic(() => import('./field-expeditions'))
 const FutureTrajectory = dynamic(() => import('./future-trajectory'))
 
-const reveal = { hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0, transition: { duration: .45 } } }
+const reveal = { visible: { opacity: 1, y: 0, transition: { duration: .25 } } }
 export type NotebookPage = 'home' | 'about' | 'projects' | 'field-notes' | 'contact'
 
 const navigation: { href: string; label: string; page: NotebookPage }[] = [
@@ -54,7 +54,7 @@ const navigation: { href: string; label: string; page: NotebookPage }[] = [
 
 function Section({ id, label, title, children, blueprint = false }: { id: string; label: string; title: string; children: React.ReactNode; blueprint?: boolean }) {
   return (
-    <motion.section id={id} initial="hidden" whileInView="visible" viewport={{ once: true, amount: .12 }} variants={reveal} className={`notebook-section section-contained ${blueprint ? 'blueprint' : 'paper'}`}>
+    <motion.section id={id} whileInView="visible" viewport={{ once: true, amount: .12 }} variants={reveal} className={`notebook-section section-contained ${blueprint ? 'blueprint' : 'paper'}`}>
       <div className="section-inner">
         <div className="section-kicker">
           <span>{label}</span>
@@ -141,7 +141,7 @@ export function LabNotebook({ page = 'home' }: { page?: NotebookPage }) {
     <motion.main
       key={page}
       className={`notebook-page page-${page}`}
-      initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reduceMotion ? 0 : 0.28, ease: 'easeOut' }}
     >
@@ -212,7 +212,6 @@ export function LabNotebook({ page = 'home' }: { page?: NotebookPage }) {
       {page === 'projects' && <>
       <motion.section
         id="projects"
-        initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.12 }}
         variants={reveal}

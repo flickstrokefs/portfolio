@@ -35,7 +35,7 @@ export default function AcademicPanel({ academic }: AcademicPanelProps) {
         {/* Zone 1: The Open Academic Record Spread (Left ~65%) */}
         <motion.div
           className="dossier-book"
-          initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+          initial={{ opacity: 1, y: 0 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5, ease: 'easeOut' }}

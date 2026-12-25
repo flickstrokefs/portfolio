@@ -847,6 +847,11 @@ button, input, textarea { font: inherit; }
 }
 
 @media (max-width: 600px) {
+  .dossier-layout,
+  .academic-dossier-wrapper,
+  .dossier-book { min-width: 0; width: 100%; }
+  .dossier-book { grid-template-columns: minmax(0, 1fr); }
+  .dossier-page { min-width: 0; padding: 1.5rem 1rem 1.5rem 1.4rem; overflow-wrap: anywhere; }
   .dossier-status-bar {
     flex-direction: column;
     align-items: flex-start;
@@ -1833,6 +1838,14 @@ button, input, textarea { font: inherit; }
   background: #4d5866;
   color: #ffffff;
   border-color: #343c46;
+}
+
+/* Accent colors belong on the folder tab, not across the paper cover. */
+.physical-folder-object.tab-color-red,
+.physical-folder-object.tab-color-blue,
+.physical-folder-object.tab-color-ink {
+  background: linear-gradient(145deg, #f5ecd8 0%, #e8dcc4 100%);
+  color: var(--navy);
 }
 
 .tab-open-indicator {
@@ -4471,9 +4484,67 @@ button, input, textarea { font: inherit; }
 .nav-links a[aria-current='page'] { color: #e7aaa3; text-decoration: underline; text-underline-offset: .35rem; }
 .lab-nav a:focus-visible { outline: 2px solid #e7aaa3; outline-offset: 4px; }
 @media (max-width: 760px) {
-  .lab-nav { gap: .75rem; }
-  .nav-links { display: flex; flex: 1; justify-content: flex-end; gap: .8rem; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
-  .nav-links::-webkit-scrollbar { display: none; }
-  .nav-links a { flex: 0 0 auto; font-size: .58rem; }
+  .lab-nav { display: grid; grid-template-columns: minmax(0, 1fr); gap: .45rem; padding: .55rem 1rem .6rem; }
+  .nav-mark { justify-self: start; }
+  .nav-links { display: grid; width: 100%; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; gap: .15rem; overflow: visible; }
+  .nav-links a { min-width: 0; padding: .15rem 0; font-size: clamp(.56rem, 2.8vw, .72rem); line-height: 1.1; text-align: center; white-space: normal; }
   .nav-status { display: none; }
+  .contact-layout { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .contact-card, .contact-form { width: 100%; min-width: 0; }
+  .contact-card { transform: none; overflow-wrap: anywhere; }
+  .contact-card p { overflow-wrap: anywhere; }
+  .contact-form input, .contact-form textarea { min-width: 0; }
+  .contact-form label { font-size: .72rem; }
+  .page-about > #about,
+  .page-projects > #projects,
+  .page-field-notes > #achievements,
+  .page-contact > #contact { padding-top: 6.25rem; }
+  .page-home .sticky-note { display: none; }
+}
+
+@media (max-width: 760px) {
+  .bulletin-board-workspace {
+    display: flex;
+    flex-direction: column;
+    gap: .85rem;
+    min-height: auto;
+    padding: 1.25rem .75rem;
+    border-width: 10px;
+  }
+  .board-twine-canvas, .board-empty-pushpin { display: none; }
+  .bulletin-board-workspace .board-pin-note,
+  .bulletin-board-workspace .board-scrap-note {
+    position: relative !important;
+    inset: auto !important;
+    width: 100%;
+    min-height: 145px;
+    transform: none !important;
+  }
+  .bulletin-board-workspace .board-scrap-note { min-height: auto; }
+  .bulletin-board-workspace .board-pin-note,
+  .bulletin-board-workspace .board-scrap-note { touch-action: pan-y; }
+  .expeditions-layout-grid { grid-template-columns: minmax(0, 1fr); }
+  .expeditions-layout-grid > *,
+  .expeditions-board-surface,
+  .scrapbook-canvas-board,
+  .scrapbook-card { min-width: 0; max-width: 100%; }
+  .scrapbook-card { width: 100%; padding: 1.15rem 1rem; }
+  .card-header { align-items: flex-start; flex-wrap: wrap; gap: .35rem .65rem; font-size: .6rem; }
+  .card-date { text-align: right; overflow-wrap: anywhere; }
+  .card-title { font-size: 1.3rem; }
+  .card-subtitle { white-space: normal; overflow-wrap: anywhere; }
+  .credentials-cards-row { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .credential-id-badge { min-height: 108px; }
+  .credential-id-badge, .credential-id-badge * { min-width: 0; }
+  .badge-body { gap: .75rem; }
+  .badge-content { overflow-wrap: anywhere; }
+}
+
+@media (max-width: 680px) {
+  .case-two-col-grid { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .spread-page { padding: 1.25rem 1rem; }
+}
+
+@media (max-width: 760px) and (pointer: coarse) {
+  .note-drag-cue { display: none; }
 }

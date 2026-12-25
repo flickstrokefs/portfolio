@@ -341,7 +341,7 @@ export default function ExperimentArchive({ projects }: { projects: Project[] })
             <motion.div
               key="closed-archive-grid"
               className="folders-archive-grid"
-              initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.22, ease: 'easeOut' }}
