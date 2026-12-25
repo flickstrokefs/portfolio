@@ -32,7 +32,7 @@ export default function AdminPage() {
   async function saveDraft() {
     try { const response = await adminFetch(`${API}/admin/content`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(content) }); setStatus(response.ok ? 'Draft saved.' : 'Draft rejected. Check the content shape.') } catch { setStatus('Could not save the draft.') }
   }
-  async function publish() { const response = await adminFetch(`${API}/admin/publish`, { method: 'POST' }); setStatus(response.ok ? 'Published. The repository deployment will rebuild.' : 'Publishing is not configured or the draft is invalid.') }
+  async function publish() { const response = await adminFetch(`${API}/admin/publish`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(content) }); setStatus(response.ok ? 'Published. The repository deployment will rebuild.' : (await response.json().catch(() => null))?.detail || 'Publishing failed. Check the backend configuration.') }
   const update = (section: string, key: string, value: string) => setContent((current: any) => ({ ...current, [section]: { ...current?.[section], [key]: value } }))
   const updateArrayItem = (section: string, index: number, key: string, value: any) => setContent((current: any) => ({ ...current, [section]: current[section].map((item: any, itemIndex: number) => itemIndex === index ? { ...item, [key]: value } : item) }))
   const openJson = (section: string) => { setJsonOpen(current => ({ ...current, [section]: !current[section] })); setJsonDrafts(current => ({ ...current, [section]: JSON.stringify(content[section], null, 2) })) }

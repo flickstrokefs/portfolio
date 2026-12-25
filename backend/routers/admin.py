@@ -4,7 +4,7 @@ import base64
 from pathlib import Path
 from urllib.parse import urlencode
 import httpx
-from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
+from fastapi import APIRouter, Body, Depends, HTTPException, Request, Response, status
 from fastapi.responses import RedirectResponse
 from admin_auth import SESSION_COOKIE, create_session, require_admin
 from database import list_contact_submissions, mark_contact_read, delete_contact_submission
@@ -87,13 +87,21 @@ def save_draft(payload: dict, _: str = Depends(require_admin)):
     return {'ok': True, 'draft': True}
 
 @router.post('/publish')
-async def publish_content(_: str = Depends(require_admin)):
+async def publish_content(payload: dict | None = Body(default=None), _: str = Depends(require_admin)):
     token = os.getenv('GITHUB_REPO_TOKEN')
     repository = os.getenv('GITHUB_REPOSITORY')
     branch = os.getenv('GITHUB_CONTENT_BRANCH', 'master')
     draft = CONTENT_FILE.with_suffix('.draft.json')
-    if not token or not repository or repository in {'owner/repository', 'GITHUB_REPOSITORY=owner/repository'} or not draft.exists():
-        raise HTTPException(status_code=409, detail='Publishing needs GITHUB_REPO_TOKEN, GITHUB_REPOSITORY=flickstrokefs/portfolio, and a saved draft')
+    if not token or not repository or repository in {'owner/repository', 'GITHUB_REPOSITORY=owner/repository'}:
+        raise HTTPException(status_code=409, detail='Publishing needs GITHUB_REPO_TOKEN and GITHUB_REPOSITORY=flickstrokefs/portfolio')
+    if payload is not None:
+        required = {'profile', 'academic', 'projects', 'skills', 'achievements', 'credentials', 'roadmap'}
+        missing = required.difference(payload)
+        if missing or not isinstance(payload.get('projects'), list) or not isinstance(payload.get('skills'), list):
+            raise HTTPException(status_code=422, detail=f'Invalid publish content; missing {sorted(missing)}')
+        draft.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+    if not draft.exists():
+        raise HTTPException(status_code=409, detail='No draft content was provided. Save the draft or keep the editor open and try Publish again.')
     async with httpx.AsyncClient(timeout=20) as client:
         headers = {'Authorization': f'Bearer {token}', 'Accept': 'application/vnd.github+json'}
         url = f'https://api.github.com/repos/{repository}/contents/backend/data/content.json'
