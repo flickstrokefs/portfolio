@@ -1,5 +1,6 @@
 'use client'
 
+import { drawTrainerCard } from '@/lib/trainer-card'
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, extend, useFrame } from '@react-three/fiber'
 import { useGLTF, useTexture, Environment, Lightformer } from '@react-three/drei'
@@ -158,9 +159,11 @@ function Band({ maxSpeed = 50, minSpeed = 0, isMobile = false }: { maxSpeed?: nu
     '/assets/id-card-front.png',
     '/assets/id-card-back.png'
   ]) as THREE.Texture[]
+  const [trainer, setTrainer] = useState<HTMLCanvasElement | null>(null)
+  useEffect(() => drawTrainerCard(setTrainer), [])
   const cardTexture = useMemo(
-    () => createCardAtlasTexture(frontCardTexture.image as CanvasImageSource, backCardTexture.image as CanvasImageSource),
-    [frontCardTexture, backCardTexture]
+    () => createCardAtlasTexture((trainer ?? frontCardTexture.image) as CanvasImageSource, backCardTexture.image as CanvasImageSource),
+    [trainer, frontCardTexture, backCardTexture]
   )
   const strapCustomTexture = useMemo(() => createStrapTexture(), [])
 

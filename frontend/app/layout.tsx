@@ -1,6 +1,7 @@
 import { DM_Mono, Instrument_Serif, Kalam } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
+import ReaderLayer from '@/components/reader-layer'
 
 const serif = Instrument_Serif({ variable: '--font-serif', subsets: ['latin'], weight: '400' })
 const mono = DM_Mono({ variable: '--font-mono', subsets: ['latin'], weight: ['400', '500'] })
@@ -15,5 +16,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { colorScheme: 'light', themeColor: '#eee8d8' }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className="bg-background" data-scroll-behavior="smooth"><body className={`${serif.variable} ${mono.variable} ${hand.variable} antialiased`}>{children}</body></html>
+  return <html lang="en" className="bg-background" data-scroll-behavior="smooth"><body className={`${serif.variable} ${mono.variable} ${hand.variable} antialiased`}>{children}<ReaderLayer /></body></html>
 }

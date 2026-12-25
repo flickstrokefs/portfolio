@@ -4564,3 +4564,10 @@ button, input, textarea { font: inherit; }
 @media (max-width: 760px) and (pointer: coarse) {
   .note-drag-cue { display: none; }
 }
+.scenario-msg { position: fixed; z-index: 50; left: 50%; bottom: 3.5rem; transform: translateX(-50%); width: min(92vw, 30rem); padding: .8rem; background: #0b1726f2; color: #cfe6ff; border: 1px solid #7fb2e5; font-family: var(--font-mono); font-size: .8rem; }
+.tbc { position: fixed; z-index: 19; right: .5rem; bottom: .5rem; pointer-events: none; background: #e6c272; color: #171b20; padding: .2rem .6rem; font-family: var(--font-mono); font-size: .7rem; transform: rotate(-3deg); }
+@media (max-width: 600px) {
+  .nav-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem .6rem; }
+  .nav-links a { font-size: .68rem; }
+  .nav-status { display: none; }
+}

@@ -42,14 +42,15 @@ const FieldExpeditions = dynamic(() => import('./field-expeditions'))
 const FutureTrajectory = dynamic(() => import('./future-trajectory'))
 
 const reveal = { visible: { opacity: 1, y: 0, transition: { duration: .25 } } }
-export type NotebookPage = 'home' | 'about' | 'projects' | 'field-notes' | 'contact'
+export type NotebookPage = 'home' | 'about' | 'projects' | 'field-notes' | 'contact' | 'play'
 
 const navigation: { href: string; label: string; page: NotebookPage }[] = [
   { href: '/', label: 'Home', page: 'home' },
   { href: '/about', label: 'About', page: 'about' },
   { href: '/projects', label: 'Projects', page: 'projects' },
   { href: '/field-notes', label: 'Field Notes', page: 'field-notes' },
-  { href: '/contact', label: 'Contact', page: 'contact' }
+  { href: '/contact', label: 'Contact', page: 'contact' },
+  { href: '/play', label: 'Play', page: 'play' }
 ]
 
 function Section({ id, label, title, children, blueprint = false }: { id: string; label: string; title: string; children: React.ReactNode; blueprint?: boolean }) {
@@ -169,7 +170,7 @@ export function LabNotebook({ page = 'home' }: { page?: NotebookPage }) {
           <div className="label-tag">PORTFOLIO · {displayYearLabel}</div>
           <SplitFlapText />
           <p className="hand eyebrow">Multidisciplinary Systems &amp; Hardware</p>
-          <h1>Building things<br /><em>that notice.</em></h1>
+          <h1>Ways to survive<br /><em>by building.</em></h1>
           <p className="cover-copy">A portfolio of projects across embedded systems, web applications, and machine learning.</p>
           <div className="cover-footer">
             <div className="cover-facts mono">
