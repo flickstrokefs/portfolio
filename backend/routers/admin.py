@@ -1,6 +1,7 @@
 import os
 import json
 import base64
+import time
 from pathlib import Path
 from urllib.parse import urlencode
 import httpx
@@ -12,6 +13,8 @@ from pydantic import BaseModel
 
 router = APIRouter(prefix='/api/v1/admin', tags=['Admin'])
 CONTENT_FILE = Path(__file__).parent.parent / 'data' / 'content.json'
+AUDIT_FILE = Path(__file__).parent.parent / 'data' / 'admin_audit.log'
+WRITE_ATTEMPTS: dict[str, list[float]] = {}
 
 class ContentPayload(BaseModel):
     profile: dict
@@ -27,6 +30,13 @@ def require_browser_origin(request: Request):
     allowed = {item.strip() for item in os.getenv('ALLOWED_ORIGINS', '').split(',') if item.strip()}
     if not origin or origin not in allowed:
         raise HTTPException(status_code=403, detail='Invalid admin request origin')
+    address = request.client.host if request.client else 'unknown'
+    now = time.time()
+    attempts = [stamp for stamp in WRITE_ATTEMPTS.get(address, []) if now - stamp < 60]
+    if len(attempts) >= 30:
+        raise HTTPException(status_code=429, detail='Too many admin writes; try again shortly')
+    attempts.append(now)
+    WRITE_ATTEMPTS[address] = attempts
 
 @router.get('/auth/github')
 def github_login(response: Response):
@@ -106,7 +116,7 @@ def save_draft(payload: ContentPayload, _: str = Depends(require_admin), __: Non
     return {'ok': True, 'draft': True}
 
 @router.post('/publish')
-async def publish_content(payload: ContentPayload | None = Body(default=None), _: str = Depends(require_admin), __: None = Depends(require_browser_origin)):
+async def publish_content(payload: ContentPayload | None = Body(default=None), user_id: str = Depends(require_admin), __: None = Depends(require_browser_origin)):
     token = os.getenv('GITHUB_REPO_TOKEN')
     repository = os.getenv('GITHUB_REPOSITORY')
     branch = os.getenv('GITHUB_CONTENT_BRANCH', 'master')
@@ -136,6 +146,8 @@ async def publish_content(payload: ContentPayload | None = Body(default=None), _
             raise HTTPException(status_code=502, detail='Could not reach GitHub to publish the draft') from error
     CONTENT_FILE.write_bytes(draft.read_bytes())
     draft.unlink()
+    with AUDIT_FILE.open('a', encoding='utf-8') as audit:
+        audit.write(json.dumps({'event': 'publish', 'user_id': user_id, 'commit': result.json().get('commit', {}).get('sha'), 'timestamp': time.time()}) + '\n')
     return {'ok': True, 'commit': result.json().get('commit', {}).get('sha')}
 
 @router.get('/messages')
