@@ -29,6 +29,7 @@ export interface Academic {
   recordStatus: string
   cgpa: number
   cgpaScale: number
+  enrollmentStart: string
   disciplines: Discipline[]
   // snake_case aliases for compatibility with backend responses
   academic_span_start?: number
@@ -39,6 +40,30 @@ export interface Academic {
   registration_status?: string
   record_status?: string
   cgpa_scale?: number
+  enrollment_start?: string
+}
+
+export interface AcademicProgress {
+  year: number
+  semester: number
+  totalSemesters: number
+  spanStart: number
+  spanEnd: number
+}
+
+export function getAcademicProgress(academic: Academic, now = new Date()): AcademicProgress {
+  const start = academic.enrollmentStart || academic.enrollment_start || `${academic.academicSpanStart}-08`
+  const [startYear, startMonth] = start.split('-').map(Number)
+  const month = now.getMonth() + 1
+  const elapsed = Math.max(0, (now.getFullYear() - startYear) * 2 + (month >= 8 ? 1 : 0))
+  const semester = Math.min(academic.totalSemesters, Math.max(1, elapsed))
+  return {
+    year: Math.ceil(semester / 2),
+    semester,
+    totalSemesters: academic.totalSemesters,
+    spanStart: startYear,
+    spanEnd: startYear + Math.ceil(academic.totalSemesters / 2),
+  }
 }
 
 export interface SkillItem {
@@ -112,6 +137,7 @@ export const staticAcademic: Academic = {
   recordStatus: 'VERIFIED',
   cgpa: 9.26,
   cgpaScale: 10.0,
+  enrollmentStart: '2025-08',
   academic_span_start: 2024,
   academic_span_end: 2028,
   current_semester: 3,
@@ -120,6 +146,7 @@ export const staticAcademic: Academic = {
   registration_status: 'ACTIVE',
   record_status: 'VERIFIED',
   cgpa_scale: 10.0,
+  enrollment_start: '2025-08',
   disciplines: [
     { name: 'Data Structures', subtitle: 'Algorithms · Complexity' },
     { name: 'Computer Vision', subtitle: 'Spatial Signal Processing' },

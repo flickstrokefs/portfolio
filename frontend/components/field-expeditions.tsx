@@ -14,7 +14,7 @@ import {
   Sparkles,
   MapPin
 } from 'lucide-react'
-import { type Academic, staticAcademic } from '@/data/content'
+import { getAcademicProgress, type Academic, staticAcademic } from '@/data/content'
 
 interface FieldExpeditionsProps {
   academic?: Academic
@@ -24,9 +24,10 @@ export default function FieldExpeditions({ academic }: FieldExpeditionsProps) {
   const [activeCard, setActiveCard] = useState<string | null>(null)
   const shouldReduceMotion = useReducedMotion()
 
-  const currentSemester = academic?.currentSemester ?? academic?.current_semester ?? staticAcademic.currentSemester
-  const totalSemesters = academic?.totalSemesters ?? academic?.total_semesters ?? staticAcademic.totalSemesters
-  const currentYear = Math.ceil(currentSemester / 2)
+  const progress = getAcademicProgress(academic || staticAcademic)
+  const currentSemester = progress.semester
+  const totalSemesters = progress.totalSemesters
+  const currentYear = progress.year
   const cgpaValue = academic?.cgpa ?? staticAcademic.cgpa
   const cgpaScaleValue = academic?.cgpaScale ?? academic?.cgpa_scale ?? staticAcademic.cgpaScale
 

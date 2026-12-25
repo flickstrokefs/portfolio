@@ -1,7 +1,7 @@
 'use client'
 
 import { motion, useReducedMotion } from 'framer-motion'
-import { type Academic, staticAcademic } from '@/data/content'
+import { getAcademicProgress, type Academic, staticAcademic } from '@/data/content'
 
 const ACCENTS = ['red', 'amber', 'olive', 'slate']
 
@@ -14,14 +14,15 @@ export default function AcademicPanel({ academic }: AcademicPanelProps) {
 
   const programme = academic?.programme || 'B.Tech Artificial Intelligence & Machine Learning'
   const institution = academic?.institution || 'Lovely Professional University'
-  const spanStart = academic?.academicSpanStart ?? academic?.academic_span_start ?? staticAcademic.academicSpanStart
-  const spanEnd = academic?.academicSpanEnd ?? academic?.academic_span_end ?? staticAcademic.academicSpanEnd
+  const progress = getAcademicProgress(academic || staticAcademic)
+  const spanStart = progress.spanStart
+  const spanEnd = progress.spanEnd
   const academicSpan = `${spanStart} — ${spanEnd}`
 
-  const currentSemester = academic?.currentSemester ?? academic?.current_semester ?? staticAcademic.currentSemester
-  const totalSemesters = academic?.totalSemesters ?? academic?.total_semesters ?? staticAcademic.totalSemesters
+  const currentSemester = progress.semester
+  const totalSemesters = progress.totalSemesters
   const totalYearsNum = totalSemesters ? Math.ceil(totalSemesters / 2) : 4
-  const currentYear = Math.ceil(currentSemester / 2)
+  const currentYear = progress.year
 
   const cgpa = academic?.cgpa ?? staticAcademic.cgpa
   const cgpaScale = academic?.cgpaScale ?? academic?.cgpa_scale ?? staticAcademic.cgpaScale
