@@ -81,6 +81,34 @@ function createStrapTexture(): THREE.CanvasTexture | null {
   return texture
 }
 
+function createCardAtlasTexture(front: CanvasImageSource, back: CanvasImageSource): THREE.CanvasTexture | null {
+  if (typeof document === 'undefined') return null
+
+  const canvas = document.createElement('canvas')
+  canvas.width = 1024
+  canvas.height = 1024
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return null
+
+  // The GLB maps each badge face to one half of this square atlas, with UVs spanning
+  // roughly 76% of its height. Fill those UV regions completely so the artwork reaches
+  // the badge edge instead of inheriting the inset margins from the old atlas image.
+  ctx.fillStyle = '#eee9df'
+  ctx.fillRect(0, 0, canvas.width, canvas.height)
+  ctx.drawImage(front, 0, 0, 512, 775)
+  ctx.drawImage(back, 512, 0, 512, 775)
+
+  const texture = new THREE.CanvasTexture(canvas)
+  texture.flipY = false
+  texture.colorSpace = THREE.SRGBColorSpace
+  texture.anisotropy = 16
+  texture.minFilter = THREE.LinearMipmapLinearFilter
+  texture.magFilter = THREE.LinearFilter
+  texture.generateMipmaps = true
+  texture.needsUpdate = true
+  return texture
+}
+
 function distSq(
   a: { x: number; y: number; z: number },
   b: { x: number; y: number; z: number }
@@ -126,7 +154,14 @@ function Band({ maxSpeed = 50, minSpeed = 0, isMobile = false }: { maxSpeed?: nu
   const segmentProps = { type: 'dynamic' as const, canSleep: true, colliders: false, angularDamping: 4, linearDamping: 4 }
   const { nodes, materials } = useGLTF('/card.glb') as any
   const stockTexture = useTexture('/lanyard.png')
-  const cardTexture = useTexture('/assets/id-card-atlas.png')
+  const [frontCardTexture, backCardTexture] = useTexture([
+    '/assets/id-card-front.png',
+    '/assets/id-card-back.png'
+  ]) as THREE.Texture[]
+  const cardTexture = useMemo(
+    () => createCardAtlasTexture(frontCardTexture.image as CanvasImageSource, backCardTexture.image as CanvasImageSource),
+    [frontCardTexture, backCardTexture]
+  )
   const strapCustomTexture = useMemo(() => createStrapTexture(), [])
 
   useMemo(() => {
@@ -140,6 +175,8 @@ function Band({ maxSpeed = 50, minSpeed = 0, isMobile = false }: { maxSpeed?: nu
       cardTexture.needsUpdate = true
     }
   }, [cardTexture])
+
+  useEffect(() => () => cardTexture?.dispose(), [cardTexture])
 
   const [curve] = useState(() => new THREE.CatmullRomCurve3([
     new THREE.Vector3(0, 0, 0),
@@ -310,7 +347,8 @@ function Band({ maxSpeed = 50, minSpeed = 0, isMobile = false }: { maxSpeed?: nu
 
 useGLTF.preload('/card.glb')
 useTexture.preload('/lanyard.png')
-useTexture.preload('/assets/id-card-atlas.png')
+useTexture.preload('/assets/id-card-front.png')
+useTexture.preload('/assets/id-card-back.png')
 
 
 
