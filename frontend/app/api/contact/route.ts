@@ -12,7 +12,7 @@ export async function POST(request: Request) {
     message: body.message,
   }
 
-  // Priority: BACKEND_API_URL -> NEXT_PUBLIC_API_URL -> default Render cloud endpoint
+  // Priority: BACKEND_API_URL -> NEXT_PUBLIC_API_URL -> local FastAPI
   const rawUrl = process.env.BACKEND_API_URL || process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000'
   const primaryUrl = rawUrl.replace(/\/$/, '')
 

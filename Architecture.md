@@ -32,10 +32,6 @@ These are primarily for the physical Lanyard artifact.
 
 - `lucide-react`
 
-### Analytics
-
-- `@vercel/analytics`
-
 ---
 
 ## 2. Current Project Structure
@@ -93,7 +89,6 @@ Responsible for:
 - Metadata.
 - Viewport.
 - Global stylesheet.
-- Vercel Analytics.
 
 Current fonts:
 

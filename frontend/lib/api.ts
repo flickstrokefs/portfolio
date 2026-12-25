@@ -29,8 +29,8 @@ export type {
   RoadmapItem
 }
 
-// Base URL prefers process.env.NEXT_PUBLIC_API_URL, then process.env.BACKEND_API_URL, then Render cloud backend
-const API_HOST = process.env.NEXT_PUBLIC_API_URL || process.env.BACKEND_API_URL || 'https://portfolio-iu86.onrender.com'
+// Configure NEXT_PUBLIC_API_URL for the deployed API; local development uses FastAPI on port 8000.
+const API_HOST = process.env.NEXT_PUBLIC_API_URL || process.env.BACKEND_API_URL || 'http://127.0.0.1:8000'
 const API_BASE = `${API_HOST.replace(/\/$/, '')}/api/v1`
 
 export async function fetchProfile(): Promise<Profile> {
@@ -132,7 +132,7 @@ export async function fetchProjects(): Promise<Project[]> {
       ? (raw as { projects: unknown[] }).projects
       : [])
 
-  if (!list.length) return staticProjects
+  if (!list.length) return []
 
   return list.map((item, i) => {
     const p = item as Partial<Project> & Record<string, unknown>

@@ -10,15 +10,15 @@ This document provides a comprehensive mapping of all API endpoints across the *
 +-----------------------------------------------------------------------------------+
 |                               NEXT.JS FRONTEND                                    |
 |                                                                                   |
-|  [Client Components] -> frontend/lib/api.ts -> https://portfolio-iu86.onrender.com|
+|  [Client Components] -> frontend/lib/api.ts -> NEXT_PUBLIC_API_URL          |
 |  [Contact Form]     -> POST /api/contact    -> Next.js Route Proxy                |
 +-----------------------------------------------------------------------------------+
                                        |
                                        v  HTTP Requests (JSON)
 +-----------------------------------------------------------------------------------+
-|                               FASTAPI BACKEND (Render)                            |
+|                                   FASTAPI BACKEND                                  |
 |                                                                                   |
-|  https://portfolio-iu86.onrender.com/api/v1/... (or localhost:8000 for local dev) |
+|  {NEXT_PUBLIC_API_URL}/api/v1/... (localhost:8000 for local development)          |
 |  - Routers: profile.py, projects.py, skills.py, contact.py                        |
 |  - Data Stores: backend/data/content.json & contact_messages.json                |
 +-----------------------------------------------------------------------------------+

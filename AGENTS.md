@@ -14,7 +14,7 @@ The root Markdown files (`Architecture.md`, `Design.md`, `Rules.md`, `api-end.md
 ## Frontend map
 
 - `frontend/app/page.tsx` and `frontend/app/{about,projects,field-notes,contact}/page.tsx`: route entries; each selects a page view from `LabNotebook`.
-- `frontend/app/layout.tsx`: document metadata, Google fonts, global CSS and Vercel analytics.
+- `frontend/app/layout.tsx`: document metadata, Google fonts and global CSS.
 - `frontend/app/globals.css`: primary design tokens, layout, responsive styles and motion behavior. Tailwind is installed, but most current styling lives here.
 - `frontend/components/lab-notebook.tsx`: shared client-side site navigation, route-specific section composition, portfolio data loading and contact form state.
 - `frontend/components/`: focused visual/interactive sections (archive, academic panel, bulletin board, toolbox, lanyard, etc.). Keep the Three.js lanyard bounded within its intended hero area.
@@ -25,7 +25,7 @@ The root Markdown files (`Architecture.md`, `Design.md`, `Rules.md`, `api-end.md
 
 Frontend environment variables are documented in `frontend/.env.example`:
 
-- `NEXT_PUBLIC_API_URL`: FastAPI base URL used by browser-side content requests (defaults to the hosted API).
+- `NEXT_PUBLIC_API_URL`: FastAPI base URL used by browser-side content requests (defaults locally to `http://127.0.0.1:8000`).
 - `BACKEND_API_URL`: server-side FastAPI URL for the contact proxy (defaults locally to `http://127.0.0.1:8000`).
 
 Commands (run from `frontend/`):

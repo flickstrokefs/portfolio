@@ -38,6 +38,16 @@ export default function ExperimentArchive({ projects }: { projects: Project[] })
     setActiveImageIndex(prev => (prev === projectImages.length - 1 ? 0 : prev + 1))
   }
 
+  if (projects.length === 0) {
+    return (
+      <div className="archive-empty-state mono" role="status">
+        <span className="archive-empty-stamp" aria-hidden="true">NO FILES</span>
+        <strong>The project archive is empty.</strong>
+        <p>New experiments will be filed here when they are ready to share.</p>
+      </div>
+    )
+  }
+
   return (
     <div className="physical-archive-container" aria-label="Physical Case File Archive">
       {/* Archive Meta Banner */}
