@@ -92,19 +92,25 @@ async def publish_content(_: str = Depends(require_admin)):
     repository = os.getenv('GITHUB_REPOSITORY')
     branch = os.getenv('GITHUB_CONTENT_BRANCH', 'master')
     draft = CONTENT_FILE.with_suffix('.draft.json')
-    if not token or not repository or not draft.exists():
-        raise HTTPException(status_code=409, detail='Publishing is not configured or no draft exists')
+    if not token or not repository or repository in {'owner/repository', 'GITHUB_REPOSITORY=owner/repository'} or not draft.exists():
+        raise HTTPException(status_code=409, detail='Publishing needs GITHUB_REPO_TOKEN, GITHUB_REPOSITORY=flickstrokefs/portfolio, and a saved draft')
     async with httpx.AsyncClient(timeout=20) as client:
         headers = {'Authorization': f'Bearer {token}', 'Accept': 'application/vnd.github+json'}
         url = f'https://api.github.com/repos/{repository}/contents/backend/data/content.json'
-        current = await client.get(url, headers=headers, params={'ref': branch})
-        current.raise_for_status()
-        result = await client.put(url, headers=headers, json={
-            'message': 'chore(content): publish portfolio draft',
-            'content': base64.b64encode(draft.read_bytes()).decode(),
-            'sha': current.json()['sha'], 'branch': branch,
-        })
-        result.raise_for_status()
+        try:
+            current = await client.get(url, headers=headers, params={'ref': branch})
+            current.raise_for_status()
+            result = await client.put(url, headers=headers, json={
+                'message': 'chore(content): publish portfolio draft',
+                'content': base64.b64encode(draft.read_bytes()).decode(),
+                'sha': current.json()['sha'], 'branch': branch,
+            })
+            result.raise_for_status()
+        except httpx.HTTPStatusError as error:
+            detail = error.response.json().get('message', 'GitHub API rejected the publish request')
+            raise HTTPException(status_code=502, detail=f'GitHub publish failed ({error.response.status_code}): {detail}') from error
+        except httpx.HTTPError as error:
+            raise HTTPException(status_code=502, detail='Could not reach GitHub to publish the draft') from error
     CONTENT_FILE.write_bytes(draft.read_bytes())
     draft.unlink()
     return {'ok': True, 'commit': result.json().get('commit', {}).get('sha')}
