@@ -1,5 +1,5 @@
 import { LabNotebook } from '@/components/lab-notebook'
 
 export default function Page() {
-  return <LabNotebook />
+  return <LabNotebook page="home" />
 }
