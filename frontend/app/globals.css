@@ -262,6 +262,18 @@ button, input, textarea { font: inherit; }
   z-index: 2;
 }
 
+.dossier-page.right-page .page-inner-content {
+  justify-content: flex-start;
+}
+
+.dossier-page.right-page .page-separator-rule {
+  margin: .75rem 0 .6rem !important;
+}
+
+.dossier-page.right-page .gpa-readout-row {
+  margin-top: 0;
+}
+
 /* Coffee Stain */
 .coffee-ring-stain {
   position: absolute;

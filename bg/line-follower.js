@@ -14,7 +14,7 @@ export function mountLineFollower(root) {
   const scoreResult = scoreForm.querySelector('.game-score-result')
   const $ = s => root.querySelector(s), g = $('canvas').getContext('2d'), runBtn = $('[data-r]'), trackBtn = $('[data-t]')
   const value = n => +$(`[name=${n}]`).value
-  root.oninput = e => { e.target.nextElementSibling.textContent = e.target.value }
+  root.oninput = e => { if (e.target.matches('input[type="range"]')) e.target.nextElementSibling.textContent = e.target.value }
   const N = 600, shapes = [[160, 22, 2, 0, 1], [150, 45, 3, 20, 5], [148, 34, 4, 14, 7]]
   let level = 0, track, gold, silver, bot, running, time, progress, message, best, ghost, path, errors, sparks = [], shake = 0, audio
 
