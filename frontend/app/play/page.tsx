@@ -4,15 +4,16 @@ import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { mountLineFollower } from '@/lib/games/line-follower'
 import { mountRocketApogee } from '@/lib/games/rocket-apogee'
+import { mountScenarioRunner } from '@/lib/games/scenario-runner'
 
-type DesktopGame = 'line' | 'rocket'
+type DesktopGame = 'scenario' | 'line' | 'rocket'
 
 export default function Play() {
   const mobileCanvas = useRef<HTMLCanvasElement>(null)
   const desktopRoot = useRef<HTMLDivElement>(null)
   const [run, setRun] = useState(0)
   const [isMobile, setIsMobile] = useState(false)
-  const [game, setGame] = useState<DesktopGame>('line')
+  const [game, setGame] = useState<DesktopGame>('scenario')
 
   useEffect(() => {
     const pointer = window.matchMedia('(pointer: coarse)')
@@ -24,6 +25,7 @@ export default function Play() {
 
   useEffect(() => {
     if (isMobile || !desktopRoot.current) return
+    if (game === 'scenario') return mountScenarioRunner(desktopRoot.current)
     return game === 'line' ? mountLineFollower(desktopRoot.current) : mountRocketApogee(desktopRoot.current)
   }, [game, run, isMobile])
 
@@ -69,11 +71,12 @@ export default function Play() {
     </> : <section className="desktop-games">
       <div className="desktop-games-heading"><span className="mono">DESKTOP LAB / TWO EXPERIMENTS</span><h1>Choose your experiment.</h1><p>Run the line follower or time the rocket’s parachute deployment. Keyboard and pointer controls are supported.</p></div>
       <div className="game-switcher" role="tablist" aria-label="Choose a desktop game">
+        <button className={game === 'scenario' ? 'is-active' : ''} role="tab" aria-selected={game === 'scenario'} onClick={() => { setGame('scenario'); setRun(value => value + 1) }}><span>00</span><strong>Scenario Runner</strong><small>Collect fragments, dash through anomalies, clear three waves.</small></button>
         <button className={game === 'line' ? 'is-active' : ''} role="tab" aria-selected={game === 'line'} onClick={() => { setGame('line'); setRun(value => value + 1) }}><span>01</span><strong>Line Follower Dash</strong><small>Tune steering and complete one lap.</small></button>
         <button className={game === 'rocket' ? 'is-active' : ''} role="tab" aria-selected={game === 'rocket'} onClick={() => { setGame('rocket'); setRun(value => value + 1) }}><span>02</span><strong>Rocket Apogee</strong><small>Launch, then deploy at the highest point.</small></button>
       </div>
       <div ref={desktopRoot} className="desktop-game-stage" aria-live="polite" />
-      <p className="desktop-game-hint mono">{game === 'line' ? 'Use the sliders, then press RUN LAP.' : 'Press Space or click the canvas to launch and deploy.'}</p>
+      <p className="desktop-game-hint mono">{game === 'scenario' ? 'WASD / arrows move · Space dashes · P pauses · R restarts.' : game === 'line' ? 'Use the sliders, then press RUN LAP.' : 'Press Space or click the canvas to launch and deploy.'}</p>
     </section>}
   </main>
 }

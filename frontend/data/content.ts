@@ -114,7 +114,7 @@ export interface RoadmapItem {
 }
 
 export const profile: Profile = {
-  name: 'Sudhanshu',
+  name: 'Sudhanshu Verma',
   role: 'B.Tech AI/ML · Multidisciplinary Systems',
   institution: 'Lovely Professional University',
   year: '2024-2028',
@@ -137,7 +137,7 @@ export const staticAcademic: Academic = {
   registrationCode: '2024-28-LPU',
   registrationStatus: 'ACTIVE',
   recordStatus: 'VERIFIED',
-  cgpa: 9.26,
+  cgpa: 9.21,
   cgpaScale: 10.0,
   enrollmentStart: '2025-08',
   academic_span_start: 2024,

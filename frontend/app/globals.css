@@ -4580,7 +4580,7 @@ button, input, textarea { font: inherit; }
 .desktop-games-heading > span { color: #e6c272; font-size: .65rem; letter-spacing: .12em; }
 .desktop-games-heading h1 { margin: .55rem 0 .45rem; color: var(--paper); font: clamp(2rem, 5vw, 3.5rem)/.95 var(--font-serif); }
 .desktop-games-heading p { margin: 0 auto; max-width: 38rem; color: #c7d8e4; font-size: .9rem; line-height: 1.45; }
-.game-switcher { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; max-width: 52rem; margin: 0 auto 1rem; }
+.game-switcher { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; max-width: 66rem; margin: 0 auto 1rem; }
 .game-switcher button { display: grid; grid-template-columns: auto 1fr; gap: .15rem .7rem; padding: .8rem 1rem; border: 1px solid #54748c; background: rgba(8, 20, 34, .65); color: #c7d8e4; text-align: left; cursor: pointer; }
 .game-switcher button > span { grid-row: span 2; color: #e6c272; font: .75rem var(--font-mono); }
 .game-switcher strong { color: var(--paper); font: 1rem var(--font-mono); }
@@ -4589,7 +4589,13 @@ button, input, textarea { font: inherit; }
 .desktop-game-stage { display: grid; place-items: center; min-height: min(70dvh, 42rem); padding: .75rem; border: 1px dashed #66879f; background: rgba(6, 18, 30, .6); }
 .desktop-game-stage > div { max-width: 100%; }
 .desktop-game-hint { margin: .8rem 0 0; color: #b7cede; text-align: center; font-size: .68rem; }
-@media (max-width: 700px) { .game-switcher { grid-template-columns: 1fr; } .desktop-games { padding: 1rem .65rem; } .desktop-game-stage { min-height: 0; } }
+.game-score-form { display: flex; align-items: center; justify-content: center; gap: .55rem; flex-wrap: wrap; margin: .75rem auto 0; padding: .7rem; border: 1px solid #c5bda9; background: #f4efdf; color: #171b20; font: .72rem var(--font-mono); }
+.game-score-form strong { color: #a6312f; }
+.game-score-form .game-score-result { color: #67655d; }
+.game-score-form input { min-width: 10rem; padding: .45rem .55rem; border: 1px solid #c5bda9; background: #fffdf7; color: #171b20; font: 16px var(--font-mono); }
+.game-score-form button { padding: .5rem .7rem; border: 1px solid #a6312f; background: #a6312f; color: #f4efdf; font: .65rem var(--font-mono); cursor: pointer; }
+.game-score-form button:disabled { opacity: .6; cursor: default; }
+@media (max-width: 900px) { .game-switcher { grid-template-columns: 1fr; } .desktop-games { padding: 1rem .65rem; } .desktop-game-stage { min-height: 0; } }
 .admin-page { min-height: 100dvh; max-width: 68rem; margin: 0 auto; padding: clamp(1.25rem, 4vw, 3.5rem) clamp(.75rem, 3vw, 2rem); color: var(--ink); background: radial-gradient(circle at 8% 5%, rgba(213, 199, 156, .42), transparent 24rem), repeating-linear-gradient(0deg, rgba(18, 42, 67, .025) 0 1px, transparent 1px 8px), var(--paper); }
 .admin-page header { position: relative; padding: clamp(1.25rem, 3vw, 2.25rem); border: 1px solid var(--navy); border-top: .45rem solid var(--red); margin-bottom: 1rem; background: linear-gradient(135deg, #183650, var(--navy)); color: var(--paper); box-shadow: 8px 9px 0 rgba(18, 42, 67, .16); }
 .admin-page header .mono { color: #e6c272; }
